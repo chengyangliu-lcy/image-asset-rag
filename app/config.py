@@ -1,0 +1,103 @@
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass
+from pathlib import Path
+
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
+
+def _load_dotenv(path: Path) -> None:
+    if not path.exists():
+        return
+    for raw_line in path.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        key = key.strip()
+        value = value.strip().strip('"').strip("'")
+        if key and key not in os.environ:
+            os.environ[key] = value
+
+
+_load_dotenv(PROJECT_ROOT / ".env")
+
+
+def _env(key: str, default: str) -> str:
+    return os.getenv(key, default)
+
+
+def _env_int(key: str, default: int) -> int:
+    try:
+        return int(os.getenv(key, str(default)))
+    except (TypeError, ValueError):
+        return default
+
+
+def _env_bool(key: str, default: bool) -> bool:
+    value = os.getenv(key)
+    if value is None:
+        return default
+    return value.strip().lower() in {"1", "true", "yes", "y", "on"}
+
+@dataclass(frozen=True)
+class Settings:
+    project_root: Path = PROJECT_ROOT
+
+    milvus_host: str = _env("MILVUS_HOST", "localhost")
+    milvus_port: int = _env_int("MILVUS_PORT", 19530)
+    collection_name: str = _env("IMAGE_RAG_COLLECTION", "image_asset_rag")
+    embedding_dim: int = _env_int("EMBEDDING_DIM", 2560)
+    index_type: str = _env("MILVUS_INDEX_TYPE", "FLAT")
+    metric_type: str = _env("MILVUS_METRIC_TYPE", "COSINE")
+
+    embedding_backend: str = _env("IMAGE_RAG_EMBED_BACKEND", "sentence_transformers")
+    embedding_model_path: str = _env("BGE_MODEL_PATH", "/data/music/models/Qwen3-Embedding-4B")
+    embedding_device: str = _env("EMBEDDING_DEVICE", "")
+    allow_hash_embedding: bool = _env_bool("IMAGE_RAG_ALLOW_HASH_EMBEDDING", False)
+
+    incoming_root: Path = Path(
+        _env("IMAGE_RAG_INCOMING_ROOT", str(PROJECT_ROOT / "data" / "incoming"))
+    )
+    asset_root: Path = Path(
+        _env("IMAGE_RAG_ASSET_ROOT", str(PROJECT_ROOT / "data" / "assets"))
+    )
+    metadata_root: Path = Path(
+        _env("IMAGE_RAG_METADATA_ROOT", str(PROJECT_ROOT / "data" / "metadata"))
+    )
+    manifest_root: Path = Path(
+        _env("IMAGE_RAG_MANIFEST_ROOT", str(PROJECT_ROOT / "data" / "manifests"))
+    )
+
+    public_base_url: str = _env("PUBLIC_BASE_URL", "http://localhost:8020")
+    asset_url_prefix: str = _env("ASSET_URL_PREFIX", "/assets")
+
+    api_host: str = _env("API_HOST", "0.0.0.0")
+    api_port: int = _env_int("API_PORT", 8020)
+
+    @property
+    def manifest_path(self) -> Path:
+        return self.manifest_root / "ingest_manifest.jsonl"
+
+    @property
+    def failed_manifest_path(self) -> Path:
+        return self.manifest_root / "failed_ingest.jsonl"
+
+    def ensure_dirs(self) -> None:
+        for path in [
+            self.incoming_root,
+            self.asset_root,
+            self.metadata_root,
+            self.manifest_root,
+        ]:
+            path.mkdir(parents=True, exist_ok=True)
+
+    def image_url(self, asset_type: str, source_id: str, filename: str) -> str:
+        base = self.public_base_url.rstrip("/")
+        prefix = "/" + self.asset_url_prefix.strip("/")
+        return f"{base}{prefix}/{asset_type}/{source_id}/{filename}"
+
+
+settings = Settings()
