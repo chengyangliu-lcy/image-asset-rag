@@ -1,9 +1,0 @@
-nohup: 忽略输入
-INFO:     Started server process [190162]
-INFO:     Waiting for application startup.
-INFO:     Application startup complete.
-INFO:     Uvicorn running on http://0.0.0.0:8020 (Press CTRL+C to quit)
-INFO:     127.0.0.1:37976 - "GET /assets/schematic/CHM-10-30-001/p001.png HTTP/1.1" 200 OK
-Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.16it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.59it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.51it/s]
-INFO:     172.17.0.2:58280 - "POST /search HTTP/1.1" 200 OK
-INFO:     172.17.0.2:60052 - "POST /search HTTP/1.1" 200 OK
