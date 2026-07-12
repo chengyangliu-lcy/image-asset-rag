@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "image-asset-rag": {
+      "command": "npx",
+      "args": ["tsx", "src/index.ts"],
+      "cwd": "/home/music/lcy/image-asset-rag/image-asset-mcp",
+      "env": {
+        "IMAGE_RAG_API_BASE_URL": "http://localhost:8020",
+        "no_proxy": "localhost,127.0.0.1,::1"
+      }
+    }
+  }
+}
