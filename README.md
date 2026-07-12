@@ -338,15 +338,78 @@ mkdir -p /data/image_rag/manifests
 
 ## Embedding 后端
 
-真实入库：
+本项目只对图片描述和元信息做文本 embedding。入库和查询使用同一个 `Embedder`：
+
+- 入库：`scripts/ingest_dir.sh` / `app.ingest` 会把资产描述转成向量写入 Milvus。
+- 查询：`/search` 会把用户 query 转成向量，再去 Milvus 检索。
+
+因此，入库和查询必须使用同一个 embedding 后端、同一个模型、同一个 `EMBEDDING_DIM`。切换本地/云端模型后，不要混用旧 collection；建议换一个新的 `IMAGE_RAG_COLLECTION`，或 `--drop-collection` 后重新入库。
+
+### 本地模型，默认生产配置
+
+当前默认使用本地 `sentence_transformers` 模型，不需要云端 API Key：
 
 ```env
 IMAGE_RAG_EMBED_BACKEND=sentence_transformers
 BGE_MODEL_PATH=/data/music/models/Qwen3-Embedding-4B
 EMBEDDING_DIM=2560
+IMAGE_RAG_ALLOW_HASH_EMBEDDING=false
 ```
 
-本机快速 smoke test：
+这也是当前 `.env` 的默认流程。入库和 `/search` query 都会使用 `/data/music/models/Qwen3-Embedding-4B`。
+
+### 云端模型，OpenAI-compatible / 阿里百炼
+
+如果要改用阿里百炼等 OpenAI 兼容 embedding 接口，显式切换后端：
+
+```env
+IMAGE_RAG_EMBED_BACKEND=openai_compatible
+DASHSCOPE_API_KEY=sk-xxx
+OPENAI_EMBEDDING_BASE_URL=https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/compatible-mode/v1
+OPENAI_EMBEDDING_MODEL=text-embedding-v4
+OPENAI_EMBEDDING_TIMEOUT=60
+OPENAI_EMBEDDING_NORMALIZE=true
+EMBEDDING_DIM=按实际模型返回维度填写
+```
+
+如果使用新加坡地域，把 `OPENAI_EMBEDDING_BASE_URL` 换成：
+
+```env
+OPENAI_EMBEDDING_BASE_URL=https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1
+```
+
+也可以不用 `DASHSCOPE_API_KEY`，改用通用变量：
+
+```env
+OPENAI_EMBEDDING_API_KEY=sk-xxx
+```
+
+推荐云端测试时使用独立 collection，避免影响当前本地向量库：
+
+```env
+IMAGE_RAG_COLLECTION=image_asset_rag_dashscope_v4
+```
+
+云端配置完成后，先检查环境：
+
+```bash
+conda activate image-asset-rag-cpu
+python scripts/check_env.py
+```
+
+然后重新入库：
+
+```bash
+bash scripts/ingest_dir.sh
+```
+
+启动 API 后，`/search` 的 query embedding 也会走同一个云端模型：
+
+```bash
+bash scripts/start_api.sh
+```
+
+### Hash 后端，只用于 smoke test
 
 ```env
 IMAGE_RAG_EMBED_BACKEND=hash

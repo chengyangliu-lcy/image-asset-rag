@@ -42,6 +42,7 @@ def _env_bool(key: str, default: bool) -> bool:
         return default
     return value.strip().lower() in {"1", "true", "yes", "y", "on"}
 
+
 @dataclass(frozen=True)
 class Settings:
     project_root: Path = PROJECT_ROOT
@@ -57,6 +58,13 @@ class Settings:
     embedding_model_path: str = _env("BGE_MODEL_PATH", "/data/music/models/Qwen3-Embedding-4B")
     embedding_device: str = _env("EMBEDDING_DEVICE", "")
     allow_hash_embedding: bool = _env_bool("IMAGE_RAG_ALLOW_HASH_EMBEDDING", False)
+    openai_embedding_api_key: str = _env(
+        "OPENAI_EMBEDDING_API_KEY", _env("DASHSCOPE_API_KEY", "")
+    )
+    openai_embedding_base_url: str = _env("OPENAI_EMBEDDING_BASE_URL", "")
+    openai_embedding_model: str = _env("OPENAI_EMBEDDING_MODEL", "text-embedding-v4")
+    openai_embedding_timeout: int = _env_int("OPENAI_EMBEDDING_TIMEOUT", 60)
+    openai_embedding_normalize: bool = _env_bool("OPENAI_EMBEDDING_NORMALIZE", True)
 
     incoming_root: Path = Path(
         _env("IMAGE_RAG_INCOMING_ROOT", str(PROJECT_ROOT / "data" / "incoming"))
