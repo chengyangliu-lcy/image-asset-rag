@@ -2,9 +2,10 @@ from __future__ import annotations
 
 from pathlib import Path
 from typing import Optional
+from urllib.parse import urlsplit
 
 import uvicorn
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -59,6 +60,29 @@ def store() -> MilvusStore:
     return _store
 
 
+def public_base_url_from_request(request: Request) -> str:
+    host = request.headers.get("host")
+    if not host:
+        return settings.public_base_url.rstrip("/")
+    return f"{request.url.scheme}://{host}".rstrip("/")
+
+
+def rewrite_result_image_urls(results: list[dict], public_base_url: str) -> list[dict]:
+    base = public_base_url.rstrip("/")
+    prefix = "/" + settings.asset_url_prefix.strip("/")
+    for item in results:
+        image_url = item.get("image_url")
+        asset_type = item.get("asset_type")
+        source_id = item.get("source_id")
+        if not image_url or not asset_type or not source_id:
+            continue
+        filename = Path(urlsplit(str(image_url)).path).name
+        if not filename:
+            continue
+        item["image_url"] = f"{base}{prefix}/{asset_type}/{source_id}/{filename}"
+    return results
+
+
 @app.get("/health")
 def health() -> dict:
     try:
@@ -74,7 +98,7 @@ def stats() -> dict:
 
 
 @app.post("/search")
-def search(request: SearchRequest) -> dict:
+def search(request: SearchRequest, http_request: Request) -> dict:
     vector = embedder().encode_one(request.query)
     if vector is None:
         raise HTTPException(status_code=400, detail="Query embedding failed")
@@ -85,6 +109,7 @@ def search(request: SearchRequest) -> dict:
         latest_only=request.latest_only,
         score_threshold=request.score_threshold,
     )
+    rewrite_result_image_urls(results, public_base_url_from_request(http_request))
     return {"results": results}
 
 

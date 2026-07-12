@@ -7,3 +7,4 @@ data/metadata/
 data/manifests/*.jsonl
 
 data/
+logs/

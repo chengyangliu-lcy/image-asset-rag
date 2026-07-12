@@ -34,7 +34,7 @@ IMAGE_RAG_INCOMING_ROOT=/data/image_rag/incoming
 IMAGE_RAG_ASSET_ROOT=/data/image_rag/assets
 IMAGE_RAG_METADATA_ROOT=/data/image_rag/metadata
 IMAGE_RAG_MANIFEST_ROOT=/data/image_rag/manifests
-PUBLIC_BASE_URL=http://your-server:8020
+PUBLIC_BASE_URL=http://10.24.116.22:8020
 ASSET_URL_PREFIX=/assets
 ```
 
@@ -53,6 +53,8 @@ Python 服务和 `scripts/*.sh` 都会自动读取项目根目录下的 `.env`�
 ```text
 {PUBLIC_BASE_URL}{ASSET_URL_PREFIX}/{asset_type}/{source_id}/p{page_no}.{ext}
 ```
+
+`/search` 返回时会按当前 API 请求的 `Host` 重写 `image_url`，因此用服务器 IP 调用接口时，召回结果也会返回同一个服务器 IP，不会返回历史入库时保存的 `localhost`。
 
 示例：
 
@@ -153,20 +155,19 @@ API_PORT=8021 bash scripts/start_api.sh
 ```bash
 mkdir -p logs
 nohup bash scripts/start_api.sh > logs/api.log 2>&1 &
-echo $! > logs/api.pid
 ```
 
-查看日志和进程：
+查看日志和 PID：
 
 ```bash
 tail -f logs/api.log
-cat logs/api.pid
+grep '^API_PID=' logs/api.log | tail -1
 ```
 
 停止后台 API：
 
 ```bash
-kill "$(cat logs/api.pid)"
+kill "$(grep '^API_PID=' logs/api.log | tail -1 | cut -d= -f2)"
 ```
 
 后台启动时也可以临时指定端口：
@@ -324,7 +325,7 @@ mkdir -p /data/image_rag/manifests
       "title": "TM1640数码管/LED显示驱动模块",
       "summary": "基于TM1640-SOP28的LED显示驱动电路...",
       "category": "输出控制类",
-      "image_url": "http://localhost:8020/assets/schematic/CHM-10-30-001/p001.png",
+      "image_url": "http://10.24.116.22:8020/assets/schematic/CHM-10-30-001/p001.png",
       "metadata_path": "/home/music/lcy/image-asset-rag/data/metadata/schematic/CHM-10-30-001/asset.json"
     }
   ]
