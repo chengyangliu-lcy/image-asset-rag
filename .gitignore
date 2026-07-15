@@ -6,5 +6,10 @@ data/assets/
 data/metadata/
 data/manifests/*.jsonl
 
-data/
+# Keep the checked-in retrieval benchmark, but ignore generated reports.
+data/*
+!data/evaluation/
+data/evaluation/*
+!data/evaluation/retrieval_queries.jsonl
+
 logs/

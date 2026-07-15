@@ -274,6 +274,27 @@ mkdir -p /data/image_rag/manifests
 
 相同 `source_id + page_no + content_hash` 会跳过；同一 `source_id + page_no` 内容变化时写入新版本，并删除旧的 latest 记录，避免默认检索返回多个版本。完整历史可从 manifest 追溯。
 
+## 召回自动评测
+
+从成功入库的资产生成带标准答案的评测数据集：
+
+```bash
+python scripts/generate_eval_dataset.py
+```
+
+数据集写入 `data/evaluation/retrieval_queries.jsonl`。每条记录包含自然语言 `query` 和标准答案 `answer`，答案按 `asset_type + source_id + page_no` 判断。
+
+确保 API 已启动后，通过真实 `/search` 链路执行评测：
+
+```bash
+python scripts/evaluate_retrieval.py \
+  --api-url http://localhost:8020 \
+  --dataset data/evaluation/retrieval_queries.jsonl \
+  --output data/evaluation/retrieval_report.json
+```
+
+脚本输出 Top1、Top3、Top5 命中率、MRR 和每条 query 的标准答案、召回结果及排名。评测只调用搜索接口，不修改 Milvus。
+
 入库有两层去重：
 
 - 第一层：读取 `manifests/ingest_manifest.jsonl`，相同 `asset_type + source_id + page_no + content_hash` 直接跳过。
