@@ -26,6 +26,10 @@ interface ImageAssetSearchHit {
   summary?: string;
   category?: string;
   image_url?: string;
+  sch_url?: string;
+  source_filename?: string;
+  retrieval_context?: string;
+  topology_status?: string;
   metadata_path?: string;
   [key: string]: unknown;
 }
@@ -74,7 +78,7 @@ const server = new McpServer({
 
 server.tool(
   "image_asset_search",
-  "搜索图片资产库。根据文本 query 召回相关图片，返回标题、摘要、分数、图片 URL 和元数据字段。",
+  "搜索图片资产库。根据文本 query 召回相关图片，返回精简模型上下文、图片预览 URL、SCH 下载 URL 和工程元数据。",
   {
     query: z.string().min(1).describe("The image asset search query"),
     top_k: z

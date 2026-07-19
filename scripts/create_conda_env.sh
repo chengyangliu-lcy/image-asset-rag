@@ -9,14 +9,11 @@ source "$ROOT_DIR/scripts/source_env.sh"
 ENV_FILE="${1:-$ROOT_DIR/environment.yml}"
 
 if ! command -v conda >/dev/null 2>&1; then
-  if [ -f "/home/music/miniconda3/etc/profile.d/conda.sh" ]; then
-    # shellcheck disable=SC1091
-    source "/home/music/miniconda3/etc/profile.d/conda.sh"
-  else
-    echo "conda not found. Please install Miniconda or source conda.sh first." >&2
-    exit 1
-  fi
+  echo "conda not found in PATH. Please install Conda or initialize it before running this script." >&2
+  exit 1
 fi
+
+eval "$(conda shell.bash hook)"
 
 ENV_NAME="$(python - <<PY
 from pathlib import Path

@@ -144,6 +144,14 @@ bash scripts/run_demo.sh
 bash scripts/start_api.sh
 ```
 
+启动脚本不绑定 Conda 的安装绝对路径。可通过环境变量指定环境名：
+
+```bash
+IMAGE_RAG_CONDA_ENV=image-asset-rag-cpu bash scripts/start_api.sh
+```
+
+如果不设置 `IMAGE_RAG_CONDA_ENV`，脚本使用当前 Python 环境。
+
 如果默认端口 `8020` 已被占用，可以临时指定端口：
 
 ```bash
@@ -353,9 +361,21 @@ python scripts/evaluate_retrieval.py \
 }
 ```
 
+### `GET /downloads/{asset_type}/{source_id}/{filename}`
+
+原理图源文件下载。入库时 `.SCH` 会归档到 `data/assets`，搜索结果中的 `sch_url` 指向该接口；中文原始文件名会进行 URL 编码，响应会以附件方式下载。
+
+示例：
+
+```text
+http://localhost:8020/downloads/schematic/CHM-00-30-001/%E5%90%8D%E7%A7%B0%EF%BC%9ACHM-00-30-001.SCH
+```
+
 ### `GET /assets/{asset_type}/{source_id}/{filename}`
 
 静态图片服务。生产可替换为 Nginx 或 MinIO，只要保持 `image_url` 可访问即可。
+
+搜索结果还会返回精简的 `retrieval_context`，供下游模型直接使用。坐标、方向明细、完整脚本和原始结构化拓扑保存在归档 JSON/SCH 中，不默认塞入模型上下文。
 
 ## Embedding 后端
 

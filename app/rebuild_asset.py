@@ -44,6 +44,7 @@ def rebuild_asset(asset_type: str, source_id: str, page_no: int = 1) -> dict:
         "source_id": asset.source_id,
         "page_no": asset.page_no,
         "image_url": asset.image_url,
+        "sch_url": asset.sch_url,
         "metadata_path": asset.metadata_path,
         "embedding_dim": len(embedding),
         "embedding_backend": settings.embedding_backend,

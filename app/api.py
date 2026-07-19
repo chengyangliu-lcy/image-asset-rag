@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 from pathlib import Path
+import re
 from typing import Optional
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 
 import uvicorn
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -80,7 +82,52 @@ def rewrite_result_image_urls(results: list[dict], public_base_url: str) -> list
         if not filename:
             continue
         item["image_url"] = f"{base}{prefix}/{asset_type}/{source_id}/{filename}"
+        context = item.get("retrieval_context")
+        if context:
+            import re
+            item["retrieval_context"] = re.sub(
+                r"图片预览链接：[^\n]*",
+                f"图片预览链接：{item['image_url']}",
+                str(context),
+            )
     return results
+
+
+def rewrite_result_sch_urls(results: list[dict], public_base_url: str) -> list[dict]:
+    base = public_base_url.rstrip("/")
+    prefix = "/" + settings.download_url_prefix.strip("/")
+    for item in results:
+        if not item.get("sch_url") or not item.get("source_filename"):
+            continue
+        asset_type = item.get("asset_type")
+        source_id = item.get("source_id")
+        if not asset_type or not source_id:
+            continue
+        item["sch_url"] = (
+            f"{base}{prefix}/{asset_type}/{source_id}/"
+            f"{quote(str(item['source_filename']), safe='')}"
+        )
+        context = item.get("retrieval_context")
+        if context:
+            item["retrieval_context"] = re.sub(
+                r"原理图下载链接：[^\n]*",
+                f"原理图下载链接：{item['sch_url']}",
+                str(context),
+            )
+    return results
+
+
+@app.get("/downloads/{asset_type}/{source_id}/{filename:path}")
+def download_source_file(asset_type: str, source_id: str, filename: str) -> FileResponse:
+    root = settings.asset_root.resolve()
+    candidate = (root / asset_type / source_id / filename).resolve()
+    if candidate.suffix.lower() != ".sch" or root not in candidate.parents or not candidate.is_file():
+        raise HTTPException(status_code=404, detail="SCH file not found")
+    return FileResponse(
+        candidate,
+        media_type="application/octet-stream",
+        filename=candidate.name,
+    )
 
 
 @app.get("/health")
@@ -109,7 +156,12 @@ def search(request: SearchRequest, http_request: Request) -> dict:
         latest_only=request.latest_only,
         score_threshold=request.score_threshold,
     )
-    rewrite_result_image_urls(results, public_base_url_from_request(http_request))
+    public_base_url = public_base_url_from_request(http_request)
+    rewrite_result_image_urls(results, public_base_url)
+    rewrite_result_sch_urls(results, public_base_url)
+    for item in results:
+        item.pop("metadata_path", None)
+        item.pop("source_filename", None)
     return {"results": results}
 
 

@@ -3,6 +3,7 @@ from __future__ import annotations
 import os
 from dataclasses import dataclass
 from pathlib import Path
+from urllib.parse import quote
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -49,7 +50,7 @@ class Settings:
 
     milvus_host: str = _env("MILVUS_HOST", "localhost")
     milvus_port: int = _env_int("MILVUS_PORT", 19530)
-    collection_name: str = _env("IMAGE_RAG_COLLECTION", "image_asset_rag")
+    collection_name: str = _env("IMAGE_RAG_COLLECTION", "image_asset_rag_v2")
     embedding_dim: int = _env_int("EMBEDDING_DIM", 2560)
     index_type: str = _env("MILVUS_INDEX_TYPE", "FLAT")
     metric_type: str = _env("MILVUS_METRIC_TYPE", "COSINE")
@@ -81,6 +82,7 @@ class Settings:
 
     public_base_url: str = _env("PUBLIC_BASE_URL", "http://localhost:8020")
     asset_url_prefix: str = _env("ASSET_URL_PREFIX", "/assets")
+    download_url_prefix: str = _env("DOWNLOAD_URL_PREFIX", "/downloads")
 
     api_host: str = _env("API_HOST", "0.0.0.0")
     api_port: int = _env_int("API_PORT", 8020)
@@ -106,6 +108,11 @@ class Settings:
         base = self.public_base_url.rstrip("/")
         prefix = "/" + self.asset_url_prefix.strip("/")
         return f"{base}{prefix}/{asset_type}/{source_id}/{filename}"
+
+    def download_url(self, asset_type: str, source_id: str, filename: str) -> str:
+        base = self.public_base_url.rstrip("/")
+        prefix = "/" + self.download_url_prefix.strip("/")
+        return f"{base}{prefix}/{asset_type}/{source_id}/{quote(filename, safe='')}"
 
 
 settings = Settings()

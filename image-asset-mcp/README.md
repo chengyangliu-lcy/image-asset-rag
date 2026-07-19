@@ -93,7 +93,7 @@ codex mcp add image-asset-rag \
 - `latest_only`：可选，默认 `true`。
 - `score_threshold`：可选，最低相似度阈值。
 
-返回内容是 `/search` 响应里的 `results` 数组，包含 `score`、`asset_id`、`asset_type`、`source_id`、`title`、`summary`、`category`、`image_url`、`metadata_path` 等字段。
+返回内容是 `/search` 响应里的 `results` 数组，包含 `score`、`asset_id`、`asset_type`、`source_id`、`title`、`summary`、`category`、`image_url`、`sch_url`、`retrieval_context` 和拓扑状态等字段。`sch_url` 是可直接下载原始 SCH 文件的在线链接；`retrieval_context` 是供下游模型使用的精简上下文，其中同时包含图片预览链接和 SCH 下载链接。
 
 ## 验证
 

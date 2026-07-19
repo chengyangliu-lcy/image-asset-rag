@@ -27,6 +27,15 @@ class ImageAsset:
     is_latest: bool = True
     created_at: str = ""
     updated_at: str = ""
+    sch_path: str = ""
+    sch_url: str = ""
+    sch_hash: str = ""
+    source_filename: str = ""
+    topology_status: str = "unknown"
+    component_count: int = 0
+    net_count: int = 0
+    connection_count: int = 0
+    retrieval_context: str = ""
     metadata_json: dict[str, Any] = field(default_factory=dict)
 
     def to_manifest(self) -> dict[str, Any]:
@@ -50,4 +59,5 @@ class ParsedAsset:
     metadata_file: Path | None
     source_path: Path
     metadata_json: dict[str, Any] = field(default_factory=dict)
-
+    source_file: Path | None = None
+    retrieval_context: str = ""

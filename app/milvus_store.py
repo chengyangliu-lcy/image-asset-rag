@@ -31,6 +31,15 @@ SCALAR_FIELDS = [
     "is_latest",
     "created_at",
     "updated_at",
+    "sch_path",
+    "sch_url",
+    "sch_hash",
+    "source_filename",
+    "topology_status",
+    "component_count",
+    "net_count",
+    "connection_count",
+    "retrieval_context",
 ]
 
 OUTPUT_FIELDS = [
@@ -42,6 +51,13 @@ OUTPUT_FIELDS = [
     "category",
     "image_url",
     "metadata_path",
+    "sch_url",
+    "source_filename",
+    "topology_status",
+    "component_count",
+    "net_count",
+    "connection_count",
+    "retrieval_context",
 ]
 
 
@@ -77,6 +93,15 @@ class MilvusStore:
         schema.add_field("is_latest", DataType.BOOL)
         schema.add_field("created_at", DataType.VARCHAR, max_length=40)
         schema.add_field("updated_at", DataType.VARCHAR, max_length=40)
+        schema.add_field("sch_path", DataType.VARCHAR, max_length=1024)
+        schema.add_field("sch_url", DataType.VARCHAR, max_length=2048)
+        schema.add_field("sch_hash", DataType.VARCHAR, max_length=64)
+        schema.add_field("source_filename", DataType.VARCHAR, max_length=512)
+        schema.add_field("topology_status", DataType.VARCHAR, max_length=32)
+        schema.add_field("component_count", DataType.INT64)
+        schema.add_field("net_count", DataType.INT64)
+        schema.add_field("connection_count", DataType.INT64)
+        schema.add_field("retrieval_context", DataType.VARCHAR, max_length=8192)
         schema.add_field("embedding", DataType.FLOAT_VECTOR, dim=settings.embedding_dim)
 
         self.client.create_collection(
@@ -108,9 +133,15 @@ class MilvusStore:
         self.create_collection()
         self.client.load_collection(self.collection_name)
 
-    def insert_asset(self, asset: ImageAsset, embedding: list[float]) -> None:
+    def insert_asset(
+        self,
+        asset: ImageAsset,
+        embedding: list[float],
+        delete_previous: bool = True,
+    ) -> None:
         self.create_collection()
-        self._delete_previous_latest(asset)
+        if delete_previous:
+            self._delete_previous_latest(asset)
         row = self._row(asset, embedding)
         self.client.insert(collection_name=self.collection_name, data=[row])
         self.client.flush(collection_name=self.collection_name)
@@ -176,6 +207,15 @@ class MilvusStore:
             "is_latest": bool(asset.is_latest),
             "created_at": asset.created_at,
             "updated_at": asset.updated_at,
+            "sch_path": truncate_utf8(asset.sch_path, 1024),
+            "sch_url": truncate_utf8(asset.sch_url, 2048),
+            "sch_hash": asset.sch_hash,
+            "source_filename": truncate_utf8(asset.source_filename, 512),
+            "topology_status": truncate_utf8(asset.topology_status, 32),
+            "component_count": int(asset.component_count),
+            "net_count": int(asset.net_count),
+            "connection_count": int(asset.connection_count),
+            "retrieval_context": truncate_utf8(asset.retrieval_context, 8192),
             "embedding": embedding,
         }
 
