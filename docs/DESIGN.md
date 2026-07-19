@@ -22,6 +22,7 @@ IMAGE_RAG_METADATA_ROOT=/data/image_rag/metadata
 IMAGE_RAG_MANIFEST_ROOT=/data/image_rag/manifests
 PUBLIC_BASE_URL=http://your-server:8020
 ASSET_URL_PREFIX=/assets
+DOWNLOAD_URL_PREFIX=/downloads
 ```
 
 ## 标准 URL
@@ -38,7 +39,11 @@ ASSET_URL_PREFIX=/assets
 {PUBLIC_BASE_URL}{ASSET_URL_PREFIX}/{asset_type}/{source_id}/p{page_no}.{ext}
 ```
 
-Milvus 检索结果返回 `image_url`，不返回 Markdown。
+原理图下载 URL：
+
+`{PUBLIC_BASE_URL}{DOWNLOAD_URL_PREFIX}/{asset_type}/{source_id}/{source_filename}`
+
+Milvus/API 检索结果返回 `image_url`、`sch_url` 和 `retrieval_context`，不返回 Markdown。
 
 ## 解析器扩展
 
@@ -80,7 +85,7 @@ Milvus 检索结果返回 `image_url`，不返回 Markdown。
 
 ## Milvus Schema
 
-Collection 默认 `image_asset_rag`。
+Collection 默认 `image_asset_rag_v2`。
 
 主键：
 
@@ -101,6 +106,13 @@ asset_id = {asset_type}:{source_id}:p{page_no}:{content_hash8}
 - `embedding_text`
 - `image_path`
 - `image_url`
+- `sch_url`
+- `source_filename`
+- `topology_status`
+- `component_count`
+- `net_count`
+- `connection_count`
+- `retrieval_context`
 - `metadata_path`
 - `source_path`
 - `content_hash`
@@ -118,7 +130,8 @@ asset_id = {asset_type}:{source_id}:p{page_no}:{content_hash8}
 ```text
 image_hash = sha256(image file)
 metadata_hash = sha256(metadata file or metadata json)
-content_hash = sha256(embedding_text + image_hash + metadata_hash)
+sch_hash = sha256(SCH source file, schematic only)
+content_hash = sha256(embedding_text + image_hash + metadata_hash + sch_hash)
 ```
 
 判断规则：

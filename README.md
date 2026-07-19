@@ -1,6 +1,6 @@
 # Image Asset RAG
 
-通用图片资产检索服务。入库时只对图片描述/元信息做文本 embedding，Milvus 保存向量和必要元数据；检索时返回 `image_url` 和业务字段，不返回 Markdown。调用方需要 Markdown 时自行拼接：
+通用图片资产检索服务。入库时只对图片描述/元信息做文本 embedding，Milvus 保存向量和必要元数据；检索时返回 `image_url`、`sch_url` 和供下游模型使用的 `retrieval_context`，不返回 Markdown。调用方需要 Markdown 时自行拼接：
 
 ```markdown
 ![title](image_url)
@@ -13,7 +13,7 @@
 ```text
 data/
 ├── incoming/     # 待入库原始数据，可持续追加
-├── assets/       # FastAPI/Nginx/MinIO 实际托管图片
+├── assets/       # FastAPI/Nginx/MinIO 实际托管图片和 SCH 源文件
 ├── metadata/     # 归档后的描述文件
 └── manifests/    # 增量状态和失败记录
 ```
@@ -21,7 +21,7 @@ data/
 正常使用时只需要维护 `incoming`：
 
 - `incoming`：你或业务方手工放待入库原始文件。
-- `assets`：入库程序自动复制图片到这里，API 的 `/assets/*` 直接暴露此目录。
+- `assets`：入库程序自动复制图片和 SCH 到这里，API 的 `/assets/*` 和 `/downloads/*` 直接暴露对应文件。
 - `metadata`：入库程序自动归档描述文件到这里。
 - `manifests`：入库程序自动写入状态记录，包括已入库、已跳过和失败记录。
 
@@ -41,7 +41,7 @@ ASSET_URL_PREFIX=/assets
 配置方式：
 
 ```bash
-cd /home/music/lcy/image-asset-rag
+cd /path/to/image-asset-rag
 cp .env.example .env
 # 然后编辑 .env，把路径和 PUBLIC_BASE_URL 改成你的服务器配置
 ```
@@ -71,7 +71,8 @@ http://localhost:8020/assets/schematic/CHM-10-30-001/p001.png
 ```text
 data/incoming/schematic/CHM-10-30-001/
 ├── asset.json
-└── image.png
+├── image.png
+└── 编码：CHM-10-30-001.SCH
 ```
 
 图片也可以命名为 `p001.png`，解析器会自动查找常见图片名。
@@ -109,7 +110,7 @@ data/incoming/generic_image/demo-image-001/
 GPU 环境默认使用 CUDA 12.1 版 PyTorch：
 
 ```bash
-cd /home/music/lcy/image-asset-rag
+cd /path/to/image-asset-rag
 bash scripts/create_conda_env.sh
 conda activate image-asset-rag
 ```
@@ -134,7 +135,7 @@ python scripts/check_env.py
 `run_demo.sh` 会把本次上传的原理图 JSON/PNG 复制到 `data/incoming/schematic/CHM-10-30-001/`，并使用 hash embedding 做 smoke test。真实入库时建议切回 `sentence_transformers`。
 
 ```bash
-cd /home/music/lcy/image-asset-rag
+cd /path/to/image-asset-rag
 bash scripts/run_demo.sh
 ```
 
@@ -278,7 +279,8 @@ mkdir -p /data/image_rag/manifests
 
 - `image_hash`
 - `metadata_hash`
-- `content_hash = hash(embedding_text + image_hash + metadata_hash)`
+- `sch_hash = sha256(SCH source file)`
+- `content_hash = hash(embedding_text + image_hash + metadata_hash + sch_hash)`
 
 相同 `source_id + page_no + content_hash` 会跳过；同一 `source_id + page_no` 内容变化时写入新版本，并删除旧的 latest 记录，避免默认检索返回多个版本。完整历史可从 manifest 追溯。
 
@@ -354,8 +356,10 @@ python scripts/evaluate_retrieval.py \
       "title": "TM1640数码管/LED显示驱动模块",
       "summary": "基于TM1640-SOP28的LED显示驱动电路...",
       "category": "输出控制类",
-      "image_url": "http://10.24.116.22:8020/assets/schematic/CHM-10-30-001/p001.png",
-      "metadata_path": "/home/music/lcy/image-asset-rag/data/metadata/schematic/CHM-10-30-001/asset.json"
+      "image_url": "http://your-server:8020/assets/schematic/CHM-10-30-001/p001.png",
+      "sch_url": "http://your-server:8020/downloads/schematic/CHM-10-30-001/%E7%BC%96%E7%A0%81%EF%BC%9ACHM-10-30-001.SCH",
+      "retrieval_context": "模块：CHM-10-30-001\\n功能：TM1640 LED显示驱动...\\n图片预览链接：...\\n原理图下载链接：...",
+      "topology_status": "partial"
     }
   ]
 }

@@ -11,7 +11,7 @@
 ## 安装
 
 ```bash
-cd /home/music/lcy/image-asset-rag/image-asset-mcp
+cd /path/to/image-asset-rag/image-asset-mcp
 npm install
 node scripts/install.cjs --api-base http://localhost:8020
 ```
@@ -32,7 +32,7 @@ node scripts/install.cjs --api-base http://10.24.116.22:8020
 codex mcp add image-asset-rag \
   --env IMAGE_RAG_API_BASE_URL=http://localhost:8020 \
   --env no_proxy=localhost,127.0.0.1,::1 \
-  -- npx tsx /home/music/lcy/image-asset-rag/image-asset-mcp/src/index.ts
+  -- npx tsx /path/to/image-asset-rag/image-asset-mcp/src/index.ts
 ```
 
 ### OpenCode
@@ -48,7 +48,7 @@ codex mcp add image-asset-rag \
       "command": [
         "npx",
         "tsx",
-        "/home/music/lcy/image-asset-rag/image-asset-mcp/src/index.ts"
+        "/path/to/image-asset-rag/image-asset-mcp/src/index.ts"
       ],
       "enabled": true,
       "environment": {
@@ -111,6 +111,6 @@ IMAGE_RAG_API_BASE_URL=http://localhost:8020 npm start
 FastAPI 服务启动方式见上级项目 README：
 
 ```bash
-cd /home/music/lcy/image-asset-rag
+cd /path/to/image-asset-rag
 bash scripts/start_api.sh
 ```
