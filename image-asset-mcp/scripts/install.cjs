@@ -15,8 +15,9 @@ const { execSync } = require("child_process");
 const os = require("os");
 
 const args = process.argv.slice(2);
+const DEFAULT_API_BASE_URL = "http://10.24.116.22:8020";
 const API_BASE = normalizeBaseUrl(
-  getArg("--api-base") || "http://localhost:8020"
+  getArg("--api-base") || DEFAULT_API_BASE_URL
 );
 const NO_PROXY = getArg("--no-proxy") || "localhost,127.0.0.1,::1";
 

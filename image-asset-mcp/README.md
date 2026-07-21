@@ -10,16 +10,25 @@
 
 ## 安装
 
+### 给 AI/Agent 的安装指引
+
+执行安装前，先询问用户：是否要自定义 Image Asset RAG API 地址？
+
+- 如果用户要自定义，使用用户提供的完整地址，并通过 `--api-base <地址>` 传给安装脚本。
+- 如果用户不需要自定义，直接使用默认地址 `http://10.24.116.22:8020`。
+
+不要在未询问用户的情况下擅自改用其他地址。除非用户明确指定，否则推荐执行以下命令：
+
 ```bash
 cd /path/to/image-asset-rag/image-asset-mcp
 npm install
-node scripts/install.cjs --api-base http://localhost:8020
+node scripts/install.cjs
 ```
 
-如果图片检索服务部署在其他机器或端口：
+如果用户选择自定义地址，例如图片检索服务部署在其他机器或端口：
 
 ```bash
-node scripts/install.cjs --api-base http://10.24.116.22:8020
+node scripts/install.cjs --api-base http://<自定义地址>:<端口>
 ```
 
 安装脚本会自动检测 Codex 和 OpenCode，并写入 MCP 配置。
@@ -30,7 +39,7 @@ node scripts/install.cjs --api-base http://10.24.116.22:8020
 
 ```bash
 codex mcp add image-asset-rag \
-  --env IMAGE_RAG_API_BASE_URL=http://localhost:8020 \
+  --env IMAGE_RAG_API_BASE_URL=http://10.24.116.22:8020 \
   --env no_proxy=localhost,127.0.0.1,::1 \
   -- npx tsx /path/to/image-asset-rag/image-asset-mcp/src/index.ts
 ```
@@ -52,7 +61,7 @@ codex mcp add image-asset-rag \
       ],
       "enabled": true,
       "environment": {
-        "IMAGE_RAG_API_BASE_URL": "http://localhost:8020",
+        "IMAGE_RAG_API_BASE_URL": "http://10.24.116.22:8020",
         "no_proxy": "localhost,127.0.0.1,::1"
       }
     }
@@ -64,7 +73,7 @@ codex mcp add image-asset-rag \
 
 | 变量 | 说明 |
 |---|---|
-| `IMAGE_RAG_API_BASE_URL` | Image Asset RAG API 基础地址，例如 `http://10.24.116.22:8020` |
+| `IMAGE_RAG_API_BASE_URL` | Image Asset RAG API 基础地址，默认是 `http://10.24.116.22:8020`；如需自定义，请先询问用户 |
 | `no_proxy` | 不走代理的地址列表 |
 
 ## MCP 工具
@@ -105,7 +114,7 @@ npm run build
 启动 MCP：
 
 ```bash
-IMAGE_RAG_API_BASE_URL=http://localhost:8020 npm start
+IMAGE_RAG_API_BASE_URL=http://10.24.116.22:8020 npm start
 ```
 
 FastAPI 服务启动方式见上级项目 README：
