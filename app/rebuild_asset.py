@@ -27,7 +27,7 @@ def rebuild_asset(asset_type: str, source_id: str, page_no: int = 1) -> dict:
             f"got {asset.asset_type}/{asset.source_id}/p{asset.page_no:03d}"
         )
 
-    embedding = Embedder().encode_one(asset.embedding_text)
+    embedding = Embedder().encode_document(asset.embedding_text)
     if embedding is None:
         raise ValueError("Embedding failed or returned empty vector")
 

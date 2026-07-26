@@ -5,6 +5,8 @@ import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
 
+import numpy as np
+
 from app.embedder import Embedder
 
 
@@ -15,6 +17,8 @@ def fake_settings(**overrides):
         "embedding_model_path": "",
         "embedding_device": "",
         "allow_hash_embedding": False,
+        "embedding_query_prompt_enabled": True,
+        "embedding_query_prompt": "Retrieve the best matching circuit.",
         "openai_embedding_api_key": "",
         "openai_embedding_base_url": "",
         "openai_embedding_model": "text-embedding-v4",
@@ -38,6 +42,15 @@ class FakeEmbeddings:
 class FakeOpenAIClient:
     def __init__(self, embedding):
         self.embeddings = FakeEmbeddings(embedding)
+
+
+class FakeSentenceTransformer:
+    def __init__(self):
+        self.calls = []
+
+    def encode(self, text, **kwargs):
+        self.calls.append({"text": text, **kwargs})
+        return np.asarray([1.0, 0.0], dtype=np.float32)
 
 
 class EmbedderTest(unittest.TestCase):
@@ -97,6 +110,21 @@ class EmbedderTest(unittest.TestCase):
             embedding = Embedder(openai_client=client).encode_one("query")
 
         self.assertIsNone(embedding)
+
+    def test_query_prompt_is_only_applied_to_query_embeddings(self) -> None:
+        model = FakeSentenceTransformer()
+        embedder = Embedder.__new__(Embedder)
+        embedder.backend = "sentence_transformers"
+        embedder.dim = 2
+        embedder.model = model
+        embedder.client = None
+        with patch("app.embedder.settings", fake_settings(embedding_dim=2)):
+            embedder.encode_query("短查询")
+            embedder.encode_document("资产文档")
+
+        self.assertIn("prompt", model.calls[0])
+        self.assertTrue(model.calls[0]["prompt"].startswith("Instruct:"))
+        self.assertNotIn("prompt", model.calls[1])
 
 
 if __name__ == "__main__":

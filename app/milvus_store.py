@@ -46,6 +46,7 @@ OUTPUT_FIELDS = [
     "asset_id",
     "asset_type",
     "source_id",
+    "page_no",
     "title",
     "summary",
     "category",
@@ -256,6 +257,34 @@ class MilvusStore:
                 item[field] = entity.get(field)
             output.append(item)
         return output
+
+    def fetch_latest_assets(
+        self,
+        keys: list[tuple[str, str, int]],
+    ) -> list[dict[str, Any]]:
+        if not keys:
+            return []
+        self.create_collection()
+        self.client.load_collection(self.collection_name)
+        source_ids = sorted({source_id for _, source_id, _ in keys})
+        encoded_ids = ", ".join(json.dumps(value) for value in source_ids)
+        rows = self.client.query(
+            collection_name=self.collection_name,
+            filter=f"is_latest == true and source_id in [{encoded_ids}]",
+            output_fields=OUTPUT_FIELDS,
+            limit=max(len(keys) * 2, 1),
+        )
+        expected = set(keys)
+        return [
+            row
+            for row in rows
+            if (
+                str(row.get("asset_type") or ""),
+                str(row.get("source_id") or ""),
+                int(row.get("page_no") or 1),
+            )
+            in expected
+        ]
 
     def stats(self) -> dict[str, Any]:
         self.create_collection()

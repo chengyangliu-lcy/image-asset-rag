@@ -39,22 +39,42 @@ class Embedder:
             raise
 
     def encode_one(self, text: str) -> list[float] | None:
+        """Backward-compatible alias for document embeddings."""
+        return self.encode_document(text)
+
+    def encode_document(self, text: str) -> list[float] | None:
+        return self._encode(text, is_query=False)
+
+    def encode_query(self, text: str) -> list[float] | None:
+        return self._encode(text, is_query=True)
+
+    def _encode(self, text: str, *, is_query: bool) -> list[float] | None:
         if not text or not text.strip():
             return None
         if self.backend == "hash":
             return self._hash_embedding(text)
         if self.backend == "openai_compatible":
-            return self._openai_embedding(text)
-        emb = self.model.encode(
-            text,
-            convert_to_numpy=True,
-            normalize_embeddings=True,
-            show_progress_bar=False,
-        )
+            return self._openai_embedding(self._query_text(text) if is_query else text)
+        kwargs = {
+            "convert_to_numpy": True,
+            "normalize_embeddings": True,
+            "show_progress_bar": False,
+        }
+        if is_query and getattr(settings, "embedding_query_prompt_enabled", True):
+            kwargs["prompt"] = self._query_prompt()
+        emb = self.model.encode(text, **kwargs)
         return self._validate_embedding(emb)
 
     def encode_many(self, texts: Iterable[str]) -> list[list[float] | None]:
-        return [self.encode_one(text) for text in texts]
+        return [self.encode_document(text) for text in texts]
+
+    def _query_prompt(self) -> str:
+        task = getattr(settings, "embedding_query_prompt", "").strip()
+        return f"Instruct: {task}\nQuery: " if task else ""
+
+    def _query_text(self, text: str) -> str:
+        prompt = self._query_prompt()
+        return f"{prompt}{text}" if prompt else text
 
     def _init_openai_compatible(self, openai_client) -> None:
         if not settings.openai_embedding_api_key:

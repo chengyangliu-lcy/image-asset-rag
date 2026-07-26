@@ -1,0 +1,942 @@
+{
+  "schema_version": "manual_fuzzy_annotations.v1",
+  "assets": [
+    {
+      "source_id": "CHM-00-30-001",
+      "queries": [
+        {"query": "找个24V电源入口的EMC滤波和防反接电路", "style": "natural_short", "answer_ids": ["CHM-00-30-001", "CHM-00-30-002"], "tags": ["24V输入", "EMC滤波", "反接保护"], "facts": ["注：电源反向保护", "+24V"]},
+        {"query": "24V进线只做滤波防反，不需要给单片机采样", "style": "colloquial", "answer_ids": ["CHM-00-30-001"], "tags": ["24V输入", "滤波", "无电压采样"], "facts": ["注：电源反向保护", "+24V", "GND-24V"]}
+      ]
+    },
+    {
+      "source_id": "CHM-00-30-002",
+      "queries": [
+        {"query": "24V入口做EMC和防反接，还要给MCU采样电压", "style": "natural_short", "answer_ids": ["CHM-00-30-002"], "tags": ["24V输入", "反接保护", "电压采样"], "facts": ["24V-AD3.3V", "3～5V MCU"]},
+        {"query": "电源保护后想测一下24V，信号送3到5V单片机", "style": "colloquial", "answer_ids": ["CHM-00-30-002"], "tags": ["电源保护", "24V检测", "MCU"], "facts": ["正常：2.97V-3.29V", "24V-AD3.3V"]}
+      ]
+    },
+    {
+      "source_id": "CHM-00-31-001",
+      "queries": [
+        {"query": "24V转5V的MC34063贴片方案，0.6A还要掉电维持", "style": "natural_short", "answer_ids": ["CHM-00-31-001", "CHM-00-31-002"], "tags": ["MC34063", "SOP8", "5V", "0.6A"], "facts": ["UTC MC34063AG-SOP8", "5V/0.6A"]},
+        {"query": "34063贴片降到5V，输出再串一级5uH滤波", "style": "colloquial", "answer_ids": ["CHM-00-31-001"], "tags": ["MC34063", "SOP8", "二级滤波"], "facts": ["+5V-L", "5uH/3*15/Φ0.5"]}
+      ]
+    },
+    {
+      "source_id": "CHM-00-31-002",
+      "queries": [
+        {"query": "找个MC34063贴片降到5V 0.6A的简化版", "style": "natural_short", "answer_ids": ["CHM-00-31-002"], "tags": ["MC34063", "SOP8", "5V", "0.6A"], "facts": ["UTC MC34063AG-SOP8", "5V/0.6A"]},
+        {"query": "24V降5V用34063，SOP8，不要第二级输出电感", "style": "colloquial", "answer_ids": ["CHM-00-31-002"], "tags": ["24V转5V", "MC34063", "无二级滤波"], "facts": ["+24V", "+5V-FB", "+5V"]}
+      ]
+    },
+    {
+      "source_id": "CHM-00-31-010",
+      "queries": [
+        {"query": "24V转5V只带0.3A，想用SOP8的MC34063", "style": "natural_short", "answer_ids": ["CHM-00-31-010"], "tags": ["24V转5V", "MC34063", "SOP8", "0.3A"], "facts": ["设置0.3A", "5V/0.3A"]},
+        {"query": "小电流34063降压，贴片的，三百毫安够了", "style": "colloquial", "answer_ids": ["CHM-00-31-010"], "tags": ["MC34063", "贴片", "300mA"], "facts": ["UTC MC34063AG-SOP8", "I(limit)=0.3V/1Ω=0.3A; P=(0.3A*0.3A*1Ω)/2=0.045W(占空比<50%)"]}
+      ]
+    },
+    {
+      "source_id": "CHM-00-31-020",
+      "queries": [
+        {"query": "MC34063要DIP8的，24V转5V能带0.8A", "style": "natural_short", "answer_ids": ["CHM-00-31-020", "CHM-00-31-021"], "tags": ["MC34063", "DIP8", "5V", "0.8A"], "facts": ["5V/0.8A", "UTC MC34063AG-DIP8"]},
+        {"query": "34063直插八脚方案，0.8A并保留后级5uH滤波", "style": "colloquial", "answer_ids": ["CHM-00-31-020"], "tags": ["MC34063", "DIP8", "二级滤波"], "facts": ["+5V-L", "5uH/3*15/Φ0.5"]}
+      ]
+    },
+    {
+      "source_id": "CHM-00-31-021",
+      "queries": [
+        {"query": "找个不带第二级输出电感的MC34063直插0.8A方案", "style": "natural_short", "answer_ids": ["CHM-00-31-021"], "tags": ["MC34063", "DIP8", "0.8A", "无二级滤波"], "facts": ["5V/0.8A", "+5V-FB", "+5V"]},
+        {"query": "24伏降5伏，34063用DIP8，后面别再串小电感", "style": "colloquial", "answer_ids": ["CHM-00-31-021"], "tags": ["24V转5V", "MC34063", "DIP8"], "facts": ["UTC MC34063AG-DIP8", "+24V", "+5V"]}
+      ]
+    },
+    {
+      "source_id": "CHM-00-32-001",
+      "queries": [
+        {"query": "KP522405做24V转5V，要支持掉电维持存储", "style": "natural_short", "answer_ids": ["CHM-00-32-001"], "tags": ["KP522405", "24V转5V", "掉电维持"], "facts": ["KP522405-SOP8", "支持掉电存储"]},
+        {"query": "找个1.2A左右的5V降压，断电时还得撑住存数据", "style": "colloquial", "answer_ids": ["CHM-00-32-001"], "tags": ["5V降压", "1.2A", "掉电存储"], "facts": ["掉电维持", "1.2Amax"]}
+      ]
+    },
+    {
+      "source_id": "CHM-00-32-002",
+      "queries": [
+        {"query": "KP522405的24V转5V方案，不需要掉电维持", "style": "natural_short", "answer_ids": ["CHM-00-32-002"], "tags": ["KP522405", "24V转5V", "无掉电维持"], "facts": ["KP522405-SOP8", "不支持掉电存储"]},
+        {"query": "想找个简单的1.2A降5V电路，断电不用保数据", "style": "colloquial", "answer_ids": ["CHM-00-32-002"], "tags": ["5V降压", "1.2A", "无掉电存储"], "facts": ["不支持掉电存储", "1.2Amax"]}
+      ]
+    },
+    {
+      "source_id": "CHM-00-33-001",
+      "queries": [
+        {"query": "5V转3.3V，用ME6118的SOT223方案", "style": "natural_short", "answer_ids": ["CHM-00-33-001"], "tags": ["LDO", "5V转3.3V", "ME6118", "SOT-223"], "facts": ["ME6118A33B3G SOT-223", "+5V", "+3.3V"]},
+        {"query": "找个五伏降三点三的LDO，封装要SOT-223", "style": "colloquial", "answer_ids": ["CHM-00-33-001"], "tags": ["LDO", "5V", "3.3V", "SOT-223"], "facts": ["ME6118A33B3G SOT-223", "6.3V/100uF"]}
+      ]
+    },
+    {
+      "source_id": "CHM-00-33-002",
+      "queries": [
+        {"query": "5V转3.3V的ME6118，想用TO-252封装", "style": "natural_short", "answer_ids": ["CHM-00-33-002"], "tags": ["LDO", "5V转3.3V", "ME6118", "TO-252"], "facts": ["ME6118A33K3G/TO-252", "+5V", "+3.3V"]},
+        {"query": "五伏降三点三，给我找个DPAK那种LDO方案", "style": "colloquial", "answer_ids": ["CHM-00-33-002"], "tags": ["LDO", "DPAK", "3.3V"], "facts": ["ME6118A33K3G/TO-252", "16V/220uF"]}
+      ]
+    },
+    {
+      "source_id": "CHM-00-33-003",
+      "queries": [
+        {"query": "12V转3.3V，用ME6118 SOT223", "style": "natural_short", "answer_ids": ["CHM-00-33-003"], "tags": ["LDO", "12V转3.3V", "ME6118"], "facts": ["+12V", "+3.3V", "ME6118A33B3G SOT-223"]},
+        {"query": "十二伏直接稳到三点三，找个SOT-223线性方案", "style": "colloquial", "answer_ids": ["CHM-00-33-003"], "tags": ["12V", "3.3V", "LDO", "SOT-223"], "facts": ["+12V", "+3.3V"]}
+      ]
+    },
+    {
+      "source_id": "CHM-00-33-004",
+      "queries": [
+        {"query": "5V转3.3V的小封装LDO，用ME6208", "style": "natural_short", "answer_ids": ["CHM-00-33-004"], "tags": ["LDO", "5V转3.3V", "ME6208", "SOT23-3"], "facts": ["ME6208A33M3G/SOT23-3", "+5V", "+3.3V"]},
+        {"query": "板子地方小，五伏降三点三想用三脚贴片", "style": "colloquial", "answer_ids": ["CHM-00-33-004", "CHM-00-33-006"], "tags": ["LDO", "5V转3.3V", "SOT23-3"], "facts": ["ME6208A33M3G/SOT23-3", "10uF/0603"]}
+      ]
+    },
+    {
+      "source_id": "CHM-00-33-005",
+      "queries": [
+        {"query": "电池供电转3.0V，用ME6208三脚LDO", "style": "natural_short", "answer_ids": ["CHM-00-33-005"], "tags": ["电池供电", "3.0V", "ME6208", "SOT23-3"], "facts": ["BAT+", "+3.0V", "ME6208A30M3G/SOT23-3"]},
+        {"query": "BAT+想稳成三伏，找个小封装线性电源", "style": "colloquial", "answer_ids": ["CHM-00-33-005"], "tags": ["BAT+", "3V", "LDO"], "facts": ["BAT+", "+3.0V"]}
+      ]
+    },
+    {
+      "source_id": "CHM-00-33-006",
+      "queries": [
+        {"query": "5V转3.3V，用ME6216的SOT23-3方案", "style": "natural_short", "answer_ids": ["CHM-00-33-006"], "tags": ["LDO", "5V转3.3V", "ME6216", "SOT23-3"], "facts": ["ME6216A33M3G/SOT23-3", "6Vin(max)"]},
+        {"query": "输入最高六伏，想用ME6216稳三点三", "style": "colloquial", "answer_ids": ["CHM-00-33-006"], "tags": ["ME6216", "6V输入", "3.3V"], "facts": ["6Vin(max)", "+3.3V"]}
+      ]
+    },
+    {
+      "source_id": "CHM-00-34-001",
+      "queries": [
+        {"query": "24V转5V，用78N05三端稳压", "style": "natural_short", "answer_ids": ["CHM-00-34-001"], "tags": ["24V转5V", "78N05", "线性稳压"], "facts": ["78N05 SOT-89", "+24V", "+5V"]},
+        {"query": "找个二十四伏降五伏的SOT89稳压电路", "style": "colloquial", "answer_ids": ["CHM-00-34-001"], "tags": ["24V", "5V", "SOT-89"], "facts": ["78N05 SOT-89", "电阻和LDO都需铺铜散热；"]}
+      ]
+    },
+    {
+      "source_id": "CHM-00-34-002",
+      "queries": [
+        {"query": "24V转12V的78N12方案，输出大约100mA", "style": "natural_short", "answer_ids": ["CHM-00-34-002"], "tags": ["24V转12V", "78N12", "100mA"], "facts": ["78N12 SOT-89", "100mA", "56Ω/2512"]},
+        {"query": "二十四伏降十二伏，前面带56欧限流电阻", "style": "colloquial", "answer_ids": ["CHM-00-34-002"], "tags": ["24V", "12V", "56Ω"], "facts": ["+24V", "+12V", "56Ω/2512"]}
+      ]
+    },
+    {
+      "source_id": "CHM-00-34-003",
+      "queries": [
+        {"query": "24V转12V用78N12，不要串功率限流电阻", "style": "natural_short", "answer_ids": ["CHM-00-34-003"], "tags": ["24V转12V", "78N12", "无功率电阻"], "facts": ["78N12 SOT-89", "+24V", "+12V"]},
+        {"query": "想直接用三端稳压把二十四伏降到十二伏", "style": "colloquial", "answer_ids": ["CHM-00-34-003"], "tags": ["三端稳压", "24V", "12V"], "facts": ["78N12 SOT-89", "电阻和LDO都需铺铜散热；"]}
+      ]
+    },
+    {
+      "source_id": "CHM-00-35-001",
+      "queries": [
+        {"query": "24V电源要做过流过压和防打火保护", "style": "natural_short", "answer_ids": ["CHM-00-35-001"], "tags": ["24V", "过流保护", "过压保护", "防打火"], "facts": ["+24V", "NCE6020AK/TO252", "12V/0.5W/SOD123"]},
+        {"query": "二十四伏负载上电别冒火花，异常时也要能保护", "style": "colloquial", "answer_ids": ["CHM-00-35-001"], "tags": ["24V", "防火花", "异常保护"], "facts": ["+24V", "依负载大小调整"]}
+      ]
+    },
+    {
+      "source_id": "CHM-00-35-002",
+      "queries": [
+        {"query": "12V输入的过流和防打火保护电路", "style": "natural_short", "answer_ids": ["CHM-00-35-002"], "tags": ["12V", "过流保护", "防打火"], "facts": ["+12V", "NCE6020AK/TO252"]},
+        {"query": "十二伏负载接通时想软一点，还要兼顾异常保护", "style": "colloquial", "answer_ids": ["CHM-00-35-002"], "tags": ["12V", "防火花", "异常保护"], "facts": ["+12V", "依负载大小调整"]}
+      ]
+    },
+    {
+      "source_id": "CHM-10-30-001",
+      "queries": [
+        {"query": "TM1640驱动多位数码和LED，亮度要有8级", "style": "natural_short", "answer_ids": ["CHM-10-30-001"], "tags": ["TM1640", "数码管", "8级调光"], "facts": ["TM1640 LED驱动电路", "TM1640-SOP28"]},
+        {"query": "找个16位扫描的TM1640方案，3.3V和5V单片机都能接", "style": "colloquial", "answer_ids": ["CHM-10-30-001"], "tags": ["TM1640", "16位", "电平兼容"], "facts": ["5V通讯接口(和3.3V通讯接口二选一)", "I-TM-D3.3V"]}
+      ]
+    },
+    {
+      "source_id": "CHM-10-30-010",
+      "queries": [
+        {"query": "MCU大电流口扫三位888，LED用2110高白", "style": "natural_short", "answer_ids": ["CHM-10-30-010"], "tags": ["三位888", "MCU扫描", "2110 LED"], "facts": ["2110高白", "Scan1-8xx"]},
+        {"query": "想用小颗2110白灯拼三个8字，单片机直接扫描", "style": "colloquial", "answer_ids": ["CHM-10-30-010"], "tags": ["2110", "三位数码", "扫描"], "facts": ["2110高白", "Scan1-x8x", "Scan1-xx8"]}
+      ]
+    },
+    {
+      "source_id": "CHM-10-30-011",
+      "queries": [
+        {"query": "三位888点阵扫描，白灯封装用3528", "style": "natural_short", "answer_ids": ["CHM-10-30-011"], "tags": ["三位888", "3528 LED", "扫描"], "facts": ["3528高白", "Scan1-8xx"]},
+        {"query": "用3528白灯拼三位8字，MCU口直接扫", "style": "colloquial", "answer_ids": ["CHM-10-30-011"], "tags": ["3528", "三位数码", "MCU扫描"], "facts": ["3528高白", "Scan1-xx8"]}
+      ]
+    },
+    {
+      "source_id": "CHM-10-30-012",
+      "queries": [
+        {"query": "三位888点阵用1206白灯，MCU扫描驱动", "style": "natural_short", "answer_ids": ["CHM-10-30-012"], "tags": ["三位888", "1206 LED", "MCU扫描"], "facts": ["1206高白", "Scan1-8xx"]},
+        {"query": "想拿1206白灯拼三个八字显示，直接口扫", "style": "colloquial", "answer_ids": ["CHM-10-30-012"], "tags": ["1206", "三位数码", "扫描"], "facts": ["1206高白", "Scan1-xx8"]}
+      ]
+    },
+    {
+      "source_id": "CHM-10-30-020",
+      "queries": [
+        {"query": "两路扫描的状态灯方案，使用3528白灯", "style": "natural_short", "answer_ids": ["CHM-10-30-020"], "tags": ["状态灯", "两路扫描", "3528"], "facts": ["3528高白", "Scan-Status2"]},
+        {"query": "面板状态灯用大颗3528，单片机分两组扫", "style": "colloquial", "answer_ids": ["CHM-10-30-020"], "tags": ["面板灯", "3528", "两组扫描"], "facts": ["3528高白", "Scan-Status1", "Scan-Status2"]}
+      ]
+    },
+    {
+      "source_id": "CHM-10-30-021",
+      "queries": [
+        {"query": "两路扫描的状态指示灯，LED用2110封装", "style": "natural_short", "answer_ids": ["CHM-10-30-021"], "tags": ["状态灯", "两路扫描", "2110"], "facts": ["2110高白", "Scan-Status2"]},
+        {"query": "面板小状态灯选2110白光，分两组口扫", "style": "colloquial", "answer_ids": ["CHM-10-30-021"], "tags": ["面板灯", "2110", "两组扫描"], "facts": ["2110高白", "Scan-Status1", "Scan-Status2"]}
+      ]
+    },
+    {
+      "source_id": "CHM-10-30-022",
+      "queries": [
+        {"query": "三路扫描四组状态灯，使用3528高白", "style": "natural_short", "answer_ids": ["CHM-10-30-022"], "tags": ["状态灯", "三路扫描", "3528"], "facts": ["3528高白", "Scan-Status3"]},
+        {"query": "四种状态要分三组扫，大白灯用3528", "style": "colloquial", "answer_ids": ["CHM-10-30-022"], "tags": ["四组状态", "3528", "三组扫描"], "facts": ["3528高白", "510Ω/0805"]}
+      ]
+    },
+    {
+      "source_id": "CHM-10-30-023",
+      "queries": [
+        {"query": "三路扫描四组状态灯，LED要2110高白", "style": "natural_short", "answer_ids": ["CHM-10-30-023"], "tags": ["状态灯", "三路扫描", "2110"], "facts": ["2110高白", "Scan-Status3"]},
+        {"query": "四种小状态灯分三组扫，灯珠用2110", "style": "colloquial", "answer_ids": ["CHM-10-30-023"], "tags": ["四组状态", "2110", "三组扫描"], "facts": ["2110高白", "510Ω/0805"]}
+      ]
+    },
+    {
+      "source_id": "CHM-10-30-024",
+      "queries": [
+        {"query": "状态灯扫描里要混用白红灯和共阴RGB", "style": "natural_short", "answer_ids": ["CHM-10-30-024"], "tags": ["状态灯", "RGB", "共阴", "扫描"], "facts": ["3528-RGB-4P共阴", "3528高红"]},
+        {"query": "面板灯要四组扫描，其中几颗得是共阴三色灯", "style": "colloquial", "answer_ids": ["CHM-10-30-024"], "tags": ["四路扫描", "共阴RGB", "面板灯"], "facts": ["Scan-Status4", "驱动RGB"]}
+      ]
+    },
+    {
+      "source_id": "CHM-10-30-030",
+      "queries": [
+        {"query": "三位共阳数码管扫描，还要带三个按键", "style": "natural_short", "answer_ids": ["CHM-10-30-030"], "tags": ["三位数码管", "共阳", "三个按键"], "facts": ["共阳3位数码管扫描", "可选带3个按键扫描"]},
+        {"query": "三个8的共阳显示，顺便复用扫描线读三颗键", "style": "colloquial", "answer_ids": ["CHM-10-30-030"], "tags": ["三位显示", "共阳", "按键扫描"], "facts": ["XXXXXX-3位/高亮X/共阳/字高XXXmm", "Key"]}
+      ]
+    },
+    {
+      "source_id": "CHM-10-30-031",
+      "queries": [
+        {"query": "四位共阳数码管，还要能扫描四个按键", "style": "natural_short", "answer_ids": ["CHM-10-30-031"], "tags": ["四位数码管", "共阳", "四个按键"], "facts": ["XXXXXX-4位/高亮X/共阳/字高XXXmm", "可选带4个按键扫描"]},
+        {"query": "四个8的共阳显示，想把四颗按键一起扫了", "style": "colloquial", "answer_ids": ["CHM-10-30-031"], "tags": ["四位显示", "共阳", "按键扫描"], "facts": ["Scan-8xxx", "Key"]}
+      ]
+    },
+    {
+      "source_id": "CHM-10-30-040",
+      "queries": [
+        {"query": "单组共阳RGB做空气质量三色指示", "style": "natural_short", "answer_ids": ["CHM-10-30-040"], "tags": ["AQI", "RGB", "共阳", "单组"], "facts": ["3528-4P共阳", "R1-CTL"]},
+        {"query": "空气质量灯只要一组红绿蓝，三极管分开控制", "style": "colloquial", "answer_ids": ["CHM-10-30-040"], "tags": ["空气质量灯", "RGB", "三极管驱动"], "facts": ["B1-CTL", "G1-CTL", "R1-CTL"]}
+      ]
+    },
+    {
+      "source_id": "CHM-10-30-041",
+      "queries": [
+        {"query": "空气质量RGB灯环要三组控制，还要做呼吸效果", "style": "natural_short", "answer_ids": ["CHM-10-30-041"], "tags": ["AQI灯环", "三组RGB", "呼吸灯"], "facts": ["空气质量等级指示灯环,呼吸效果PWM控制", "R3-CTL"]},
+        {"query": "找个能呼吸的三色空气质量灯环驱动", "style": "colloquial", "answer_ids": ["CHM-10-30-041"], "tags": ["RGB灯环", "空气质量", "PWM呼吸"], "facts": ["需呼吸效果,空气质量等级指示灯环的连接方式", "PWM-RGB"]}
+      ]
+    },
+    {
+      "source_id": "CHM-10-30-050",
+      "queries": [
+        {"query": "32位MCU非开漏口高速扫LED，要能单独调光呼吸", "style": "natural_short", "answer_ids": ["CHM-10-30-050"], "tags": ["32位MCU", "非开漏", "高速扫描", "呼吸灯"], "facts": ["32位MCU非开漏口高速扫描可单独调光或呼吸灯效果显示", "5VScan7"]},
+        {"query": "普通推挽口想高速扫七组灯，每组还能做呼吸", "style": "colloquial", "answer_ids": ["CHM-10-30-050"], "tags": ["推挽口", "七组扫描", "呼吸"], "facts": ["32位MCU非开漏口高速扫描可单独调光或呼吸灯效果显示", "5VSeg7"]}
+      ]
+    },
+    {
+      "source_id": "CHM-10-30-051",
+      "queries": [
+        {"query": "32位MCU开漏口高速扫LED，要支持独立调光呼吸", "style": "natural_short", "answer_ids": ["CHM-10-30-051"], "tags": ["32位MCU", "开漏", "高速扫描", "呼吸灯"], "facts": ["32位MCU开漏口高速扫描可单独调光或呼吸灯效果显示", "5VScan7"]},
+        {"query": "MCU是开漏输出，想高速扫七组灯再做呼吸", "style": "colloquial", "answer_ids": ["CHM-10-30-051"], "tags": ["开漏输出", "七组扫描", "呼吸"], "facts": ["32位MCU开漏口高速扫描可单独调光或呼吸灯效果显示", "5VSeg7"]}
+      ]
+    },
+    {
+      "source_id": "CHM-10-30-060",
+      "queries": [
+        {"query": "九路面板状态灯都由MCU各自PWM调亮度", "style": "natural_short", "answer_ids": ["CHM-10-30-060"], "tags": ["九路状态灯", "独立PWM", "调光"], "facts": ["Speed1-PWM", "On/Off-PWM"]},
+        {"query": "风速过滤锁定这些灯，每一路都给PWM信号", "style": "colloquial", "answer_ids": ["CHM-10-30-060"], "tags": ["面板灯", "PWM", "九路"], "facts": ["Filter-PWM", "Lock-PWM", "Night-PWM"]}
+      ]
+    },
+    {
+      "source_id": "CHM-10-30-061",
+      "queries": [
+        {"query": "九路面板状态灯只需要普通LED控制线", "style": "natural_short", "answer_ids": ["CHM-10-30-061"], "tags": ["九路状态灯", "直接驱动", "LED控制"], "facts": ["Speed1-LED", "On/Off-LED"]},
+        {"query": "风速自动夜间这些指示灯，不用统一的PWM调光", "style": "colloquial", "answer_ids": ["CHM-10-30-061"], "tags": ["面板灯", "直接控制", "无总PWM"], "facts": ["Auto-LED", "Night-LED", "GND"]}
+      ]
+    },
+    {
+      "source_id": "CHM-10-30-062",
+      "queries": [
+        {"query": "3到5V单片机用一根PWM统一调九路状态灯", "style": "natural_short", "answer_ids": ["CHM-10-30-062"], "tags": ["3-5V MCU", "统一PWM", "九路状态灯"], "facts": ["3～5V MCU", "PWM-LED"]},
+        {"query": "面板九颗灯想总调光，MCU电平可能三点三也可能五伏", "style": "colloquial", "answer_ids": ["CHM-10-30-062"], "tags": ["总调光", "3.3V/5V", "状态灯"], "facts": ["3～5V MCU", "S8050/SOT-23"]}
+      ]
+    },
+    {
+      "source_id": "CHM-10-30-063",
+      "queries": [
+        {"query": "5V单片机统一PWM调九路状态灯", "style": "natural_short", "answer_ids": ["CHM-10-30-063"], "tags": ["5V MCU", "统一PWM", "九路状态灯"], "facts": ["5V MCU", "PWM5V-LED"]},
+        {"query": "五伏口控制一排面板灯，想用一个PWM一起调亮", "style": "colloquial", "answer_ids": ["CHM-10-30-063"], "tags": ["5V", "总调光", "面板灯"], "facts": ["5V MCU", "S8550-SOT23"]}
+      ]
+    },
+    {
+      "source_id": "CHM-10-30-064",
+      "queries": [
+        {"query": "共阳RGB三路PWM调光，用S8050驱动", "style": "natural_short", "answer_ids": ["CHM-10-30-064"], "tags": ["共阳RGB", "三路PWM", "S8050"], "facts": ["3528-4P共阳", "S8050/SOT-23", "R-PWM"]},
+        {"query": "一颗3528三色灯要分别调红绿蓝，普通8050来带", "style": "colloquial", "answer_ids": ["CHM-10-30-064"], "tags": ["3528 RGB", "独立调光", "S8050"], "facts": ["3528-4P共阳", "G-PWM", "B-PWM"]}
+      ]
+    },
+    {
+      "source_id": "CHM-10-30-065",
+      "queries": [
+        {"query": "共阳RGB三路PWM调光，驱动用DTC123数字管", "style": "natural_short", "answer_ids": ["CHM-10-30-065"], "tags": ["共阳RGB", "三路PWM", "DTC123"], "facts": ["3528-4P共阳", "DTC123YCA", "R-PWM"]},
+        {"query": "三色灯每色都要调亮度，想省掉三极管基极电阻", "style": "colloquial", "answer_ids": ["CHM-10-30-065"], "tags": ["RGB", "PWM", "数字三极管"], "facts": ["DTC123YCA", "G-PWM", "B-PWM"]}
+      ]
+    },
+    {
+      "source_id": "CHM-10-30-066",
+      "queries": [
+        {"query": "5V背光灯用PWM调亮度，灯珠是2110白光", "style": "natural_short", "answer_ids": ["CHM-10-30-066"], "tags": ["5V背光", "PWM调光", "2110"], "facts": ["BackLight", "2110高白", "+5V"]},
+        {"query": "找个小白灯背光驱动，单片机一根线调亮暗", "style": "colloquial", "answer_ids": ["CHM-10-30-066"], "tags": ["白灯背光", "单线控制", "调光"], "facts": ["BackLight", "S8050/SOT-23"]}
+      ]
+    },
+    {
+      "source_id": "CHM-10-30-070",
+      "queries": [
+        {"query": "HTR3236做36路独立256级PWM，还要3.3V转5V", "style": "natural_short", "answer_ids": ["CHM-10-30-070"], "tags": ["HTR3236", "36路PWM", "256级", "电平转换"], "facts": ["36路LED独立256阶PWM驱动", "3.3V转5V"]},
+        {"query": "三十六路状态灯都要单独调光，主控是三点三伏", "style": "colloquial", "answer_ids": ["CHM-10-30-070"], "tags": ["36路LED", "独立调光", "3.3V MCU"], "facts": ["HTR3236/QFN44L(5*5)", "ESP32-SDB3.3V"]}
+      ]
+    },
+    {
+      "source_id": "CHM-10-30-071",
+      "queries": [
+        {"query": "HTR3236级联36路和18路，兼顾三位888显示", "style": "natural_short", "answer_ids": ["CHM-10-30-071"], "tags": ["HTR3236", "36+18路", "级联", "三位888"], "facts": ["36路+18路LED独立256阶PWM驱动级联", "888百位"]},
+        {"query": "一个驱动器不够，想级联带五十四路灯和三个8字", "style": "colloquial", "answer_ids": ["CHM-10-30-071"], "tags": ["54路LED", "级联", "三位数码"], "facts": ["36路LED独立256阶PWM驱动", "18路LED独立256阶PWM驱动"]}
+      ]
+    },
+    {
+      "source_id": "CHM-10-41-001",
+      "queries": [
+        {"query": "5V单片机驱动无源压电蜂鸣器，要有钢琴尾音", "style": "natural_short", "answer_ids": ["CHM-10-41-001"], "tags": ["5V MCU", "无源压电", "钢琴尾音"], "facts": ["5V MCU", "ZL-YDW1407-4005PA-7.6/4KHz/85dB"]},
+        {"query": "五伏控制板想让蜂鸣器收声像钢琴一样拖尾", "style": "colloquial", "answer_ids": ["CHM-10-41-001"], "tags": ["5V", "蜂鸣器", "尾音"], "facts": ["无源压电式蜂鸣器钢琴尾音", "BZ5V"]}
+      ]
+    },
+    {
+      "source_id": "CHM-10-41-002",
+      "queries": [
+        {"query": "3.3V单片机驱动5V压电蜂鸣器，要求钢琴尾音", "style": "natural_short", "answer_ids": ["CHM-10-41-002"], "tags": ["3.3V MCU", "5V蜂鸣器", "钢琴尾音"], "facts": ["3.0/3.3V MCU", "BZ3.3V"]},
+        {"query": "三点三伏口带压电片，提示音结束还想有点余音", "style": "colloquial", "answer_ids": ["CHM-10-41-002"], "tags": ["3.3V", "压电蜂鸣器", "尾音"], "facts": ["无源压电式蜂鸣器钢琴尾音", "+5V"]}
+      ]
+    },
+    {
+      "source_id": "CHM-10-41-003",
+      "queries": [
+        {"query": "12V供电的压电蜂鸣器钢琴尾音电路，MCU是3到5V", "style": "natural_short", "answer_ids": ["CHM-10-41-003"], "tags": ["12V", "无源压电", "3-5V MCU", "钢琴尾音"], "facts": ["3～5V MCU", "+12V"]},
+        {"query": "蜂鸣器用十二伏供电，单片机PWM停后要慢慢收声", "style": "colloquial", "answer_ids": ["CHM-10-41-003"], "tags": ["12V蜂鸣器", "PWM", "尾音"], "facts": ["BZ-PWM", "+12V", "SMD-5/16V/47uF"]}
+      ]
+    },
+    {
+      "source_id": "CHM-10-41-004",
+      "queries": [
+        {"query": "24V供电的压电蜂鸣器钢琴尾音方案", "style": "natural_short", "answer_ids": ["CHM-10-41-004"], "tags": ["24V", "无源压电", "钢琴尾音"], "facts": ["+24V", "5551-SOT23", "5401-SOT23"]},
+        {"query": "二十四伏蜂鸣片要做柔和尾音，控制口是三到五伏", "style": "colloquial", "answer_ids": ["CHM-10-41-004"], "tags": ["24V蜂鸣器", "3-5V控制", "尾音"], "facts": ["3～5V MCU", "SMD-6.3/35V/47uF-100uF飞利浦"]}
+      ]
+    },
+    {
+      "source_id": "CHM-10-42-001",
+      "queries": [
+        {"query": "无源压电蜂鸣器由MCU口直接PWM下拉驱动", "style": "natural_short", "answer_ids": ["CHM-10-42-001"], "tags": ["无源压电", "PWM", "直接驱动"], "facts": ["3～5V MCU", "BZ-PWM", "GND"]},
+        {"query": "压电片不加三极管，单片机口直接响一下", "style": "colloquial", "answer_ids": ["CHM-10-42-001"], "tags": ["压电片", "无三极管", "MCU直驱"], "facts": ["ZL-YDW1407-4005PA-P7.6/4KHz/Ф14/85dB", "1K/0603"]}
+      ]
+    },
+    {
+      "source_id": "CHM-10-42-002",
+      "queries": [
+        {"query": "5V推挽方式直驱无源压电蜂鸣器", "style": "natural_short", "answer_ids": ["CHM-10-42-002"], "tags": ["5V MCU", "无源压电", "推挽直驱"], "facts": ["5V MCU", "BZ-PWM", "+5V"]},
+        {"query": "五伏单片机两端推压电片，不想加三极管", "style": "colloquial", "answer_ids": ["CHM-10-42-002"], "tags": ["5V", "压电片", "无三极管"], "facts": ["ZL-YDW1407-4005PA-P7.6/4KHz/Ф14/85dB", "+5V"]}
+      ]
+    },
+    {
+      "source_id": "CHM-10-42-003",
+      "queries": [
+        {"query": "5V无源压电蜂鸣器，用S8050低端驱动", "style": "natural_short", "answer_ids": ["CHM-10-42-003"], "tags": ["5V蜂鸣器", "无源压电", "S8050"], "facts": ["S8050-SOT23", "+5V", "BZ-PWM"]},
+        {"query": "三到五伏控制口带五伏压电片，外加8050放大", "style": "colloquial", "answer_ids": ["CHM-10-42-003"], "tags": ["3-5V控制", "压电蜂鸣器", "三极管驱动"], "facts": ["3～5V MCU", "阻值影响音质音量"]}
+      ]
+    },
+    {
+      "source_id": "CHM-10-42-004",
+      "queries": [
+        {"query": "12V无源压电蜂鸣器，用S8050开关驱动", "style": "natural_short", "answer_ids": ["CHM-10-42-004"], "tags": ["12V蜂鸣器", "无源压电", "S8050"], "facts": ["S8050-SOT23", "+12V", "BZ-PWM"]},
+        {"query": "单片机口带不动十二伏压电片，找个三极管方案", "style": "colloquial", "answer_ids": ["CHM-10-42-004"], "tags": ["12V", "压电片", "三极管驱动"], "facts": ["3～5V MCU", "阻值影响音质音量"]}
+      ]
+    },
+    {
+      "source_id": "CHM-10-43-001",
+      "queries": [
+        {"query": "5V单片机驱动无源电磁蜂鸣器，要带续流二极管", "style": "natural_short", "answer_ids": ["CHM-10-43-001"], "tags": ["5V MCU", "无源电磁蜂鸣器", "续流二极管"], "facts": ["5V MCU", "1N4148/SOD-123"]},
+        {"query": "五伏PWM口控制电磁蜂鸣器，用8050来带", "style": "colloquial", "answer_ids": ["CHM-10-43-001"], "tags": ["5V PWM", "电磁蜂鸣器", "S8050"], "facts": ["无源电磁式", "S8050-SOT23"]}
+      ]
+    },
+    {
+      "source_id": "CHM-10-43-002",
+      "queries": [
+        {"query": "3.3V单片机控制5V无源电磁蜂鸣器", "style": "natural_short", "answer_ids": ["CHM-10-43-002"], "tags": ["3.3V MCU", "5V电磁蜂鸣器", "无源"], "facts": ["3.0/3.3V MCU", "BZ-PWM3.3V"]},
+        {"query": "三点三伏口想带五伏电磁蜂鸣器，外面加8050", "style": "colloquial", "answer_ids": ["CHM-10-43-002"], "tags": ["3.3V", "电磁蜂鸣器", "S8050"], "facts": ["S8050-SOT23", "+5V"]}
+      ]
+    },
+    {
+      "source_id": "CHM-10-44-001",
+      "queries": [
+        {"query": "5V单片机控制12V有源电磁蜂鸣器", "style": "natural_short", "answer_ids": ["CHM-10-44-001"], "tags": ["5V MCU", "12V蜂鸣器", "有源电磁"], "facts": ["5V MCU", "有源电磁式", "+12V"]},
+        {"query": "十二伏自带振荡的蜂鸣器，用五伏口开关就行", "style": "colloquial", "answer_ids": ["CHM-10-44-001"], "tags": ["12V有源蜂鸣器", "5V控制", "开关驱动"], "facts": ["AT12095V12I/12V/2500Hz/Ф12/P7.5", "S8050-SOT23"]}
+      ]
+    },
+    {
+      "source_id": "CHM-10-44-002",
+      "queries": [
+        {"query": "3.3V单片机控制12V有源电磁蜂鸣器", "style": "natural_short", "answer_ids": ["CHM-10-44-002"], "tags": ["3.3V MCU", "12V蜂鸣器", "有源电磁"], "facts": ["3.0/3.3V MCU", "有源电磁式", "+12V"]},
+        {"query": "三点三伏口开关十二伏有源蜂鸣器，找个8050电路", "style": "colloquial", "answer_ids": ["CHM-10-44-002"], "tags": ["3.3V控制", "12V有源蜂鸣器", "S8050"], "facts": ["BZ3.3V", "S8050-SOT23"]}
+      ]
+    },
+    {
+      "source_id": "CHM-10-60-010",
+      "queries": [
+        {"query": "5V串口TX降到3.3V RX，用电阻分压", "style": "natural_short", "answer_ids": ["CHM-10-60-010"], "tags": ["UART", "5V转3.3V", "电阻分压"], "facts": ["发送TX5V转为接收RX3.3V", "1K/0603", "2K/0603"]},
+        {"query": "五伏发送脚接三点三伏模块，最简单两颗电阻怎么接", "style": "colloquial", "answer_ids": ["CHM-10-60-010"], "tags": ["5V TX", "3.3V RX", "两电阻"], "facts": ["WF-RX3.3V", "MCU-TX5V"]}
+      ]
+    },
+    {
+      "source_id": "CHM-10-60-011",
+      "queries": [
+        {"query": "5V TX转3.3V RX，想用S8050做反相电平转换", "style": "natural_short", "answer_ids": ["CHM-10-60-011"], "tags": ["UART", "5V转3.3V", "S8050"], "facts": ["发送TX5V转为接收RX3.3V", "S8050"]},
+        {"query": "五伏串口发给三点三伏设备，别只用电阻分压", "style": "colloquial", "answer_ids": ["CHM-10-60-011"], "tags": ["5V TX", "3.3V RX", "三极管转换"], "facts": ["WF-RX3.3V", "+3.3V"]}
+      ]
+    },
+    {
+      "source_id": "CHM-10-60-012",
+      "queries": [
+        {"query": "3.3V串口TX转5V RX，用S8050电平转换", "style": "natural_short", "answer_ids": ["CHM-10-60-012"], "tags": ["UART", "3.3V转5V", "S8050"], "facts": ["发送TX3.3V转为接收RX5V", "S8050"]},
+        {"query": "三点三伏模块发数据给五伏单片机，做个三极管转换", "style": "colloquial", "answer_ids": ["CHM-10-60-012"], "tags": ["3.3V TX", "5V RX", "三极管"], "facts": ["MCU-RX5V", "WF-TX3.3V"]}
+      ]
+    },
+    {
+      "source_id": "CHM-10-60-013",
+      "queries": [
+        {"query": "3.3V TX转5V RX，不想额外接3.3V电源", "style": "natural_short", "answer_ids": ["CHM-10-60-013"], "tags": ["UART", "3.3V转5V", "无3.3V电源"], "facts": ["发送TX3.3V转为接收RX5V,无需3.3V电源", "1N4148/SOD-123"]},
+        {"query": "三点三伏串口抬到五伏，只用五伏电源能不能做", "style": "colloquial", "answer_ids": ["CHM-10-60-013"], "tags": ["3.3V TX", "5V RX", "单电源"], "facts": ["MCU-RX5V", "+5V"]}
+      ]
+    },
+    {
+      "source_id": "CHM-10-60-020",
+      "queries": [
+        {"query": "I2C从3.3V到5V双向电平转换", "style": "natural_short", "answer_ids": ["CHM-10-60-020"], "tags": ["I2C", "双向电平转换", "3.3V", "5V"], "facts": ["双向通讯电平转换", "HTR-SDA5V", "ESP32-SDA3.3V"]},
+        {"query": "ESP32要跟五伏I2C器件通信，数据线得双向", "style": "colloquial", "answer_ids": ["CHM-10-60-020"], "tags": ["ESP32", "5V I2C", "双向"], "facts": ["ESP32-SDA3.3V", "3400/SOT23-3"]}
+      ]
+    },
+    {
+      "source_id": "CHM-20-10-001",
+      "queries": [
+        {"query": "LM358把BLDC电流采样放大两倍，输出给5V ADC", "style": "natural_short", "answer_ids": ["CHM-20-10-001"], "tags": ["LM358", "BLDC电流采样", "2倍增益", "5V ADC"], "facts": ["注：增益=1+(Rf/1K)=2(倍)", "BLDC-I-AD5V"]},
+        {"query": "电机采样电阻信号太小，放大两倍送五伏单片机", "style": "colloquial", "answer_ids": ["CHM-20-10-001"], "tags": ["电机电流", "差分采样", "5V MCU"], "facts": ["注：电流采样差分走线布板", "LM358"]}
+      ]
+    },
+    {
+      "source_id": "CHM-20-10-002",
+      "queries": [
+        {"query": "LM358放大BLDC电流采样，输出限制在3.3V", "style": "natural_short", "answer_ids": ["CHM-20-10-002"], "tags": ["LM358", "BLDC电流采样", "3.3V输出"], "facts": ["输出电压≤3.3V", "BLDC-I-AD3.3V"]},
+        {"query": "电机电流信号放大两倍，最后要送三点三伏ADC", "style": "colloquial", "answer_ids": ["CHM-20-10-002"], "tags": ["电机电流", "2倍增益", "3.3V ADC"], "facts": ["应用：BLDC电机电流采样信号电压放大", "LM358"]}
+      ]
+    },
+    {
+      "source_id": "CHM-20-10-010",
+      "queries": [
+        {"query": "监测24V欠压，比较器输出给5V单片机", "style": "natural_short", "answer_ids": ["CHM-20-10-010"], "tags": ["24V检测", "欠压比较", "5V输出"], "facts": ["输出电压≤5V", "24V-Signal5V"]},
+        {"query": "二十四伏掉到十九伏左右要翻转，信号电平五伏", "style": "colloquial", "answer_ids": ["CHM-20-10-010"], "tags": ["24V欠压", "19V阈值", "5V逻辑"], "facts": ["推算X≈18.95V", "+24V"]}
+      ]
+    },
+    {
+      "source_id": "CHM-20-10-011",
+      "queries": [
+        {"query": "监测24V欠压，比较器输出不能超过3.3V", "style": "natural_short", "answer_ids": ["CHM-20-10-011"], "tags": ["24V检测", "欠压比较", "3.3V输出"], "facts": ["输出电压≤3.3V", "24V-Signal3.3V"]},
+        {"query": "二十四伏低到十九伏附近就报警，接三点三伏MCU", "style": "colloquial", "answer_ids": ["CHM-20-10-011"], "tags": ["24V欠压", "19V阈值", "3.3V MCU"], "facts": ["推算X≈18.95V", "24V-Signal3.3V"]}
+      ]
+    },
+    {
+      "source_id": "CHM-20-13-001",
+      "queries": [
+        {"query": "交流过零用EL817隔离，输入侧三只200K限流", "style": "natural_short", "answer_ids": ["CHM-20-13-001"], "tags": ["交流过零", "EL817", "隔离", "200K"], "facts": ["EL817C尾缀C", "200K/1206"]},
+        {"query": "市电过零想用光耦隔开，输出给五伏单片机", "style": "colloquial", "answer_ids": ["CHM-20-13-001", "CHM-20-13-002", "CHM-20-13-003"], "tags": ["市电过零", "光耦隔离", "5V MCU"], "facts": ["Zero-5V", "ACN", "ACL"]}
+      ]
+    },
+    {
+      "source_id": "CHM-20-13-002",
+      "queries": [
+        {"query": "EL817隔离过零，交流侧用100K限流和单只A7", "style": "natural_short", "answer_ids": ["CHM-20-13-002"], "tags": ["交流过零", "EL817", "100K", "A7"], "facts": ["100K/1206", "EL817C尾缀C"]},
+        {"query": "给5V MCU找个光耦隔离的交流零点脉冲", "style": "colloquial", "answer_ids": ["CHM-20-13-001", "CHM-20-13-002", "CHM-20-13-003"], "tags": ["交流零点", "光耦", "5V脉冲"], "facts": ["Zero-5V", "+5V"]}
+      ]
+    },
+    {
+      "source_id": "CHM-20-13-003",
+      "queries": [
+        {"query": "EL817隔离过零，100K限流并在输入端放两只A7", "style": "natural_short", "answer_ids": ["CHM-20-13-003"], "tags": ["交流过零", "EL817", "双A7", "100K"], "facts": ["100K/1206", "A7/SOD-123FL"]},
+        {"query": "交流零点和MCU必须隔离，给我一个EL817方案", "style": "colloquial", "answer_ids": ["CHM-20-13-001", "CHM-20-13-002", "CHM-20-13-003"], "tags": ["交流零点", "MCU隔离", "EL817"], "facts": ["EL817C尾缀C", "Zero-5V"]}
+      ]
+    },
+    {
+      "source_id": "CHM-20-13-004",
+      "queries": [
+        {"query": "10V交流取过零信号，整形成5V脉冲，不用光耦", "style": "natural_short", "answer_ids": ["CHM-20-13-004"], "tags": ["10V AC", "过零检测", "5V脉冲", "无光耦"], "facts": ["注：接整流前交流", "10V-AC1", "S8050-SOT23"]},
+        {"query": "低压交流过零直接用三极管整一下，给五伏MCU", "style": "colloquial", "answer_ids": ["CHM-20-13-004"], "tags": ["低压交流", "三极管", "过零"], "facts": ["Zero-5V", "S8050-SOT23"]}
+      ]
+    },
+    {
+      "source_id": "CHM-20-13-010",
+      "queries": [
+        {"query": "非隔离交流过零，用470K分压并带RC滤波", "style": "natural_short", "answer_ids": ["CHM-20-13-010"], "tags": ["非隔离过零", "470K", "RC滤波"], "facts": ["470K/1206", "102K/50V", "Zero-INT"]},
+        {"query": "市电零点直接进中断口，想保留一个滤波电容", "style": "colloquial", "answer_ids": ["CHM-20-13-010", "CHM-20-13-011"], "tags": ["市电过零", "中断口", "电容滤波"], "facts": ["Zero-INT", "CAP"]}
+      ]
+    },
+    {
+      "source_id": "CHM-20-13-011",
+      "queries": [
+        {"query": "非隔离过零要47K下拉、470K限流和电容滤波", "style": "natural_short", "answer_ids": ["CHM-20-13-011"], "tags": ["非隔离过零", "47K", "470K", "电容"], "facts": ["47K/0603", "470K/1206", "102K/50V"]},
+        {"query": "过零信号直接喂MCU中断，前面做个RC别太抖", "style": "colloquial", "answer_ids": ["CHM-20-13-010", "CHM-20-13-011"], "tags": ["过零中断", "RC滤波", "非隔离"], "facts": ["Zero-INT", "CAP"]}
+      ]
+    },
+    {
+      "source_id": "CHM-20-13-012",
+      "queries": [
+        {"query": "非隔离过零检测，用390K和M7并保留滤波电容", "style": "natural_short", "answer_ids": ["CHM-20-13-012"], "tags": ["非隔离过零", "390K", "M7", "电容"], "facts": ["390K/1206", "M7/SMA", "102K/50V"]},
+        {"query": "市电零点直接检测，前面加M7整流再做RC", "style": "colloquial", "answer_ids": ["CHM-20-13-012"], "tags": ["市电过零", "M7整流", "RC滤波"], "facts": ["M7/SMA", "Zero-INT"]}
+      ]
+    },
+    {
+      "source_id": "CHM-20-13-013",
+      "queries": [
+        {"query": "最简非隔离过零脉冲，只用470K限流不要电容", "style": "natural_short", "answer_ids": ["CHM-20-13-013"], "tags": ["非隔离过零", "470K", "无电容"], "facts": ["470K/1206", "Zero-Pulse"]},
+        {"query": "交流零点直接出脉冲，外围越少越好", "style": "colloquial", "answer_ids": ["CHM-20-13-013", "CHM-20-13-014"], "tags": ["交流过零", "最简外围", "脉冲"], "facts": ["Zero-Pulse", "ACN", "ACL"]}
+      ]
+    },
+    {
+      "source_id": "CHM-20-13-014",
+      "queries": [
+        {"query": "非隔离过零脉冲，用470K限流加47K下拉", "style": "natural_short", "answer_ids": ["CHM-20-13-014"], "tags": ["非隔离过零", "470K", "47K", "无电容"], "facts": ["47K/0603", "470K/1206", "Zero-Pulse"]},
+        {"query": "市电零点直接给脉冲口，不加二极管和电容", "style": "colloquial", "answer_ids": ["CHM-20-13-014"], "tags": ["市电过零", "无二极管", "无电容"], "facts": ["Zero-Pulse", "47K/0603"]}
+      ]
+    },
+    {
+      "source_id": "CHM-20-13-015",
+      "queries": [
+        {"query": "非隔离过零脉冲，用390K限流并加M7整流", "style": "natural_short", "answer_ids": ["CHM-20-13-015"], "tags": ["非隔离过零", "390K", "M7", "无电容"], "facts": ["390K/1206", "M7/SMA", "Zero-Pulse"]},
+        {"query": "交流零点出脉冲，串M7但不想放滤波电容", "style": "colloquial", "answer_ids": ["CHM-20-13-015"], "tags": ["交流过零", "M7整流", "无电容"], "facts": ["M7/SMA", "Zero-Pulse"]}
+      ]
+    },
+    {
+      "source_id": "CHM-20-20-001",
+      "queries": [
+        {"query": "一个电源键的电容触摸方案，用独立触摸IC", "style": "natural_short", "answer_ids": ["CHM-20-20-001"], "tags": ["单键触摸", "独立触摸IC", "电源键"], "facts": ["CS单键触摸IC", "K-On/Off"]},
+        {"query": "只做一个开关键，想用触摸片不要机械按键", "style": "colloquial", "answer_ids": ["CHM-20-20-001"], "tags": ["单键", "电容触摸", "开关"], "facts": ["Φ12.5/Pitch12", "注意：输出通过排线连到MCU时,两头各串ESD防护电阻!"]}
+      ]
+    },
+    {
+      "source_id": "CHM-20-20-002",
+      "queries": [
+        {"query": "双键电容触摸，用CS6124K3方案", "style": "natural_short", "answer_ids": ["CHM-20-20-002"], "tags": ["双键触摸", "CS6124K3", "电容触摸"], "facts": ["双键触摸IC", "CS6124K3(M8P516) ESOP8"]},
+        {"query": "开关和风速两颗键都改触摸，找个双通道芯片", "style": "colloquial", "answer_ids": ["CHM-20-20-002"], "tags": ["双通道触摸", "开关键", "风速键"], "facts": ["K-On/Off", "K-Speed"]}
+      ]
+    },
+    {
+      "source_id": "CHM-20-20-003",
+      "queries": [
+        {"query": "四键电容触摸，控制开关风速灯光和滤网", "style": "natural_short", "answer_ids": ["CHM-20-20-003"], "tags": ["四键触摸", "电容触摸", "面板控制"], "facts": ["四键触摸IC", "K-Light", "K-Filter"]},
+        {"query": "面板要四颗触摸键，想找一颗多通道触摸芯片", "style": "colloquial", "answer_ids": ["CHM-20-20-003"], "tags": ["四通道触摸", "面板", "触摸IC"], "facts": ["K-On/Off", "K-Speed", "K-Light", "K-Filter"]}
+      ]
+    },
+    {
+      "source_id": "CHM-20-20-010",
+      "queries": [
+        {"query": "单个6乘6机械按键输入，带上下拉和保护", "style": "natural_short", "answer_ids": ["CHM-20-20-010"], "tags": ["单按键", "机械开关", "6x6"], "facts": ["SMD-6*6*9.0", "K-On/Off"]},
+        {"query": "只接一颗电源按键，给个最简单的五伏输入电路", "style": "colloquial", "answer_ids": ["CHM-20-20-010"], "tags": ["单键输入", "5V", "开关键"], "facts": ["+5V", "K-On/Off", "GND"]}
+      ]
+    },
+    {
+      "source_id": "CHM-20-20-011",
+      "queries": [
+        {"query": "九个独立机械按键输入，都是6乘6开关", "style": "natural_short", "answer_ids": ["CHM-20-20-011"], "tags": ["九按键", "机械开关", "独立IO"], "facts": ["SMD-6*6*9.0", "K-Sleep", "K-Lock"]},
+        {"query": "开关风速自动模式这些键都各占一个IO的方案", "style": "colloquial", "answer_ids": ["CHM-20-20-011"], "tags": ["面板按键", "独立IO", "九键"], "facts": ["K-Speed", "K-Auto", "K-Mode", "K-Filter"]}
+      ]
+    },
+    {
+      "source_id": "CHM-20-20-012",
+      "queries": [
+        {"query": "多按键共用一个ADC口的电阻梯形采样", "style": "natural_short", "answer_ids": ["CHM-20-20-012"], "tags": ["多按键", "ADC采样", "电阻梯"], "facts": ["K-A/D", "10K±1%/0603", "4.7K±1%/0603"]},
+        {"query": "单片机IO不够，几个机械键想并到一个AD口", "style": "colloquial", "answer_ids": ["CHM-20-20-012"], "tags": ["按键复用", "AD口", "机械键"], "facts": ["K-A/D", "SMD-6*6*9.0"]}
+      ]
+    },
+    {
+      "source_id": "CHM-20-20-020",
+      "queries": [
+        {"query": "九路裸触摸电极信号，串1K的0603电阻", "style": "natural_short", "answer_ids": ["CHM-20-20-020"], "tags": ["九路触摸", "触摸电极", "1K 0603"], "facts": ["注意:遵守触摸走线规则", "1K/0603"]},
+        {"query": "面板九个触摸点直接引到MCU，给个电极连接参考", "style": "colloquial", "answer_ids": ["CHM-20-20-020", "CHM-20-20-021"], "tags": ["九路触摸", "MCU直连", "面板电极"], "facts": ["K-On/Off", "K-Filter"]}
+      ]
+    },
+    {
+      "source_id": "CHM-20-20-021",
+      "queries": [
+        {"query": "九路裸触摸电极信号，串1K的0805电阻", "style": "natural_short", "answer_ids": ["CHM-20-20-021"], "tags": ["九路触摸", "触摸电极", "1K 0805"], "facts": ["注意:遵守触摸走线规则", "1K/0805"]},
+        {"query": "九颗面板触摸片怎么接，想直接连单片机触摸口", "style": "colloquial", "answer_ids": ["CHM-20-20-020", "CHM-20-20-021"], "tags": ["九路触摸", "MCU触摸口", "电极"], "facts": ["K-On/Off", "K-Filter"]}
+      ]
+    },
+    {
+      "source_id": "CHM-20-30-001",
+      "queries": [
+        {"query": "外接10K NTC测100度以内，信号送5V ADC", "style": "natural_short", "answer_ids": ["CHM-20-30-001"], "tags": ["10K NTC", "100℃", "外接探头", "5V ADC"], "facts": ["推荐25℃/10K", "贴片立式PHB-2AB带卡勾"]},
+        {"query": "一百度以内测温，想接两线10K热敏探头", "style": "colloquial", "answer_ids": ["CHM-20-30-001"], "tags": ["NTC测温", "10K", "两线接口"], "facts": ["NTC1-AD5V", "注1:从MCU取电"]}
+      ]
+    },
+    {
+      "source_id": "CHM-20-30-002",
+      "queries": [
+        {"query": "板载10K NTC测100度以内，输出到5V ADC", "style": "natural_short", "answer_ids": ["CHM-20-30-002"], "tags": ["板载NTC", "10K", "100℃", "5V ADC"], "facts": ["25℃/10K±1%/0603", "NTC1-AD5V"]},
+        {"query": "温度不用外接探头，板上放一颗0603热敏电阻", "style": "colloquial", "answer_ids": ["CHM-20-30-002"], "tags": ["板载测温", "0603 NTC", "100℃"], "facts": ["25℃/10K±1%/0603", "注:RC布板靠近MCU"]}
+      ]
+    },
+    {
+      "source_id": "CHM-20-30-010",
+      "queries": [
+        {"query": "测到230度的外接200K NTC方案", "style": "natural_short", "answer_ids": ["CHM-20-30-010"], "tags": ["200K NTC", "230℃", "外接探头"], "facts": ["推荐25℃/200K", "贴片立式PHB-2AB带卡勾"]},
+        {"query": "高温两百多度，用两线热敏探头接五伏ADC", "style": "colloquial", "answer_ids": ["CHM-20-30-010", "CHM-20-30-011"], "tags": ["高温NTC", "230℃", "5V ADC"], "facts": ["NTC1-AD5V", "+5V-MCU"]}
+      ]
+    },
+    {
+      "source_id": "CHM-20-30-011",
+      "queries": [
+        {"query": "230度NTC测温，还要一根使能线控制传感器供电", "style": "natural_short", "answer_ids": ["CHM-20-30-011"], "tags": ["200K NTC", "230℃", "供电使能"], "facts": ["推荐25℃/200K", "NTC1-Enable"]},
+        {"query": "高温热敏探头平时想断电，测量时由MCU打开", "style": "colloquial", "answer_ids": ["CHM-20-30-011"], "tags": ["高温测温", "NTC", "MCU使能"], "facts": ["NTC1-Enable", "注1:从MCU取电"]}
+      ]
+    },
+    {
+      "source_id": "CHM-20-31-001",
+      "queries": [
+        {"query": "外接湿敏和10K NTC，湿度20到90%并带信号处理", "style": "natural_short", "answer_ids": ["CHM-20-31-001"], "tags": ["独立温湿度", "20-90%RH", "NTC", "信号处理"], "facts": ["20%～90%RH±5%外接湿度信号处理", "≤100℃ 测温电路,需外接NTC传感器"]},
+        {"query": "湿度和温度分开测，接口板上还要ESD和RC处理", "style": "colloquial", "answer_ids": ["CHM-20-31-001"], "tags": ["独立温湿度", "ESD", "RC滤波"], "facts": ["ESD防护", "注:RC靠近MCU"]}
+      ]
+    },
+    {
+      "source_id": "CHM-20-31-002",
+      "queries": [
+        {"query": "国产SJL31K湿敏加NTC做成独立小板", "style": "natural_short", "answer_ids": ["CHM-20-31-002"], "tags": ["SJL31K", "NTC", "温湿度小板"], "facts": ["外接国产湿敏和NTC传感器独立小板", "SJL31K盛思源"]},
+        {"query": "温湿度探头想单独做四线小板，湿敏不能过波峰", "style": "colloquial", "answer_ids": ["CHM-20-31-002"], "tags": ["温湿度小板", "四线接口", "禁过波峰"], "facts": ["湿敏禁过波峰!", "贴片PHB-4AB带卡勾"]}
+      ]
+    },
+    {
+      "source_id": "CHM-20-31-003",
+      "queries": [
+        {"query": "SJL31K国产湿敏的脉冲和模拟信号接口", "style": "natural_short", "answer_ids": ["CHM-20-31-003"], "tags": ["SJL31K", "湿度检测", "脉冲", "模拟量"], "facts": ["SJL31K 盛思源", "Humi-AD"]},
+        {"query": "盛思源湿敏怎么接，既要频率信号也留个AD点", "style": "colloquial", "answer_ids": ["CHM-20-31-003"], "tags": ["盛思源湿敏", "频率输出", "AD输出"], "facts": ["Humi-Pulse2", "Humi-AD", "Humi-Pulse1"]}
+      ]
+    },
+    {
+      "source_id": "CHM-20-31-004",
+      "queries": [
+        {"query": "日本北陆HIS-06-N湿敏信号检测电路", "style": "natural_short", "answer_ids": ["CHM-20-31-004"], "tags": ["HIS-06-N", "北陆湿敏", "湿度检测"], "facts": ["HIS-06-N 日本北陆", "Humi-AD"]},
+        {"query": "北陆那款湿敏需要四路脉冲和一路模拟输出", "style": "colloquial", "answer_ids": ["CHM-20-31-004"], "tags": ["北陆湿敏", "四路脉冲", "模拟输出"], "facts": ["Humi-Pulse4", "Humi-AD"]}
+      ]
+    },
+    {
+      "source_id": "CHM-20-31-010",
+      "queries": [
+        {"query": "SHT30温湿度传感器，3.3V I2C接口", "style": "natural_short", "answer_ids": ["CHM-20-31-010"], "tags": ["SHT30", "温湿度", "3.3V", "I2C"], "facts": ["SHT30温湿度数字传感器I2C从机通讯", "SHT30 DFN8"]},
+        {"query": "温湿度想直接用数字芯片，接两根I2C线就行", "style": "colloquial", "answer_ids": ["CHM-20-31-010"], "tags": ["数字温湿度", "I2C", "SHT30"], "facts": ["SDA-SHT3.3V", "SCL-SHT3.3V"]}
+      ]
+    },
+    {
+      "source_id": "CHM-20-32-001",
+      "queries": [
+        {"query": "德昌顺DCS-L05光敏管接5V ADC的检测电路", "style": "natural_short", "answer_ids": ["CHM-20-32-001"], "tags": ["光照检测", "DCS-L05", "5V ADC"], "facts": ["DCS-L05T10C0EN001CA德昌顺", "Light-AD5V"]},
+        {"query": "找个德昌顺光敏三极管的环境亮度采样参考", "style": "colloquial", "answer_ids": ["CHM-20-32-001"], "tags": ["德昌顺", "光敏三极管", "亮度采样"], "facts": ["PHOTO-TRANSISTOR", "注:RC布板靠近MCU"]}
+      ]
+    },
+    {
+      "source_id": "CHM-20-32-002",
+      "queries": [
+        {"query": "鑫永诚XYC-PT5E550光敏管的5V采样电路", "style": "natural_short", "answer_ids": ["CHM-20-32-002"], "tags": ["光照检测", "XYC-PT5E550", "5V ADC"], "facts": ["XYC-PT5E550BC-A6鑫永诚", "Light-AD5V"]},
+        {"query": "环境光检测想用鑫永诚的光敏三极管", "style": "colloquial", "answer_ids": ["CHM-20-32-002"], "tags": ["鑫永诚", "光敏三极管", "环境光"], "facts": ["PHOTO-TRANSISTOR", "100pF/0603"]}
+      ]
+    },
+    {
+      "source_id": "CHM-20-44-001",
+      "queries": [
+        {"query": "SP3S-AQ2 TVOC传感器接5V单片机做AD检测", "style": "natural_short", "answer_ids": ["CHM-20-44-001"], "tags": ["TVOC", "SP3S-AQ2", "5V MCU", "AD检测"], "facts": ["SP3S-AQ2-01禁直接过波峰", "5V MCU"]},
+        {"query": "进口VOC探头带加热器，输出直接给五伏ADC", "style": "colloquial", "answer_ids": ["CHM-20-44-001"], "tags": ["VOC传感器", "加热器", "5V ADC"], "facts": ["Heater", "Sensor", "VOC-AD5V"]}
+      ]
+    },
+    {
+      "source_id": "CHM-20-44-002",
+      "queries": [
+        {"query": "SP3S-AQ2 TVOC传感器接3.3V单片机", "style": "natural_short", "answer_ids": ["CHM-20-44-002"], "tags": ["TVOC", "SP3S-AQ2", "3.3V MCU"], "facts": ["SP3S-AQ2-01禁直接过波峰", "3.3V MCU"]},
+        {"query": "五伏供电的VOC探头，检测信号得适配三点三伏ADC", "style": "colloquial", "answer_ids": ["CHM-20-44-002"], "tags": ["VOC传感器", "5V供电", "3.3V ADC"], "facts": ["+5V-TV", "VOC-AD3.3V"]}
+      ]
+    },
+    {
+      "source_id": "CHM-20-44-003",
+      "queries": [
+        {"query": "盛思锐SGP40检测TVOC，3.3V I2C接口", "style": "natural_short", "answer_ids": ["CHM-20-44-003"], "tags": ["SGP40", "TVOC", "3.3V", "I2C"], "facts": ["進口SGP40相对TVOC气体侦测", "SGP40 DFN-6P盛思锐"]},
+        {"query": "想用数字VOC芯片，盛思锐那款走两线总线", "style": "colloquial", "answer_ids": ["CHM-20-44-003"], "tags": ["数字VOC", "盛思锐", "I2C"], "facts": ["SDA-SGP3.3V", "SCL-SGP3.3V"]}
+      ]
+    },
+    {
+      "source_id": "CHM-20-44-004",
+      "queries": [
+        {"query": "瑞萨ZMOD4410 TVOC模块的3.3V接口", "style": "natural_short", "answer_ids": ["CHM-20-44-004"], "tags": ["ZMOD4410", "瑞萨", "TVOC", "3.3V"], "facts": ["進口瑞萨TVOC气体传感器模块", "ZMOD4410/12-LGA"]},
+        {"query": "找个带状态和复位脚的瑞萨VOC传感器接法", "style": "colloquial", "answer_ids": ["CHM-20-44-004"], "tags": ["瑞萨VOC", "状态脚", "复位脚"], "facts": ["Status-ZMOD3.3V", "Reset-ZMOD3.3V"]}
+      ]
+    },
+    {
+      "source_id": "CHM-20-44-005",
+      "queries": [
+        {"query": "炜盛ZE08G甲醛传感器，UART要做3.3V和5V转换", "style": "natural_short", "answer_ids": ["CHM-20-44-005"], "tags": ["ZE08G", "甲醛传感器", "UART", "电平转换"], "facts": ["炜盛甲醛传感器", "UART(3.3V)"]},
+        {"query": "甲醛模块是三点三伏串口，主控那边用五伏电平", "style": "colloquial", "answer_ids": ["CHM-20-44-005"], "tags": ["甲醛模块", "3.3V UART", "5V MCU"], "facts": ["ZE08G-TX3.3V", "MCU-RX1-5V"]}
+      ]
+    },
+    {
+      "source_id": "CHM-30-40-001",
+      "queries": [
+        {"query": "3.3V的24C16 EEPROM，容量16K字节", "style": "natural_short", "answer_ids": ["CHM-30-40-001", "CHM-30-40-004"], "tags": ["EEPROM", "24C16", "3.3V", "16Kbyte"], "facts": ["3.3V/EEPROM:24C16/16Kbyte", "24C16 SOP8"]},
+        {"query": "三点三伏I2C小存储，16K容量，不需要外烧排针", "style": "colloquial", "answer_ids": ["CHM-30-40-001"], "tags": ["3.3V EEPROM", "16K", "无外烧接口"], "facts": ["24C-SCL3.3V", "24C-SDA3.3V"]}
+      ]
+    },
+    {
+      "source_id": "CHM-30-40-002",
+      "queries": [
+        {"query": "5V的24C512 EEPROM，容量64K字节", "style": "natural_short", "answer_ids": ["CHM-30-40-002", "CHM-30-40-005"], "tags": ["EEPROM", "24C512", "5V", "64Kbyte"], "facts": ["5V/EEPROM:24C512A/64Kbyte", "24C512A SOP8"]},
+        {"query": "五伏I2C存储要64K，不留外部烧写排针", "style": "colloquial", "answer_ids": ["CHM-30-40-002"], "tags": ["5V EEPROM", "64K", "无外烧接口"], "facts": ["24C-SCL", "24C-SDA"]}
+      ]
+    },
+    {
+      "source_id": "CHM-30-40-003",
+      "queries": [
+        {"query": "5V的24C1024 EEPROM，容量128K字节", "style": "natural_short", "answer_ids": ["CHM-30-40-003", "CHM-30-40-006"], "tags": ["EEPROM", "24C1024", "5V", "128Kbyte"], "facts": ["5V/EEPROM:24C1024A/128Kbyte", "24C1024A SOP8"]},
+        {"query": "五伏I2C存储选128K容量，不用外部烧写接口", "style": "colloquial", "answer_ids": ["CHM-30-40-003"], "tags": ["5V EEPROM", "128K", "无外烧接口"], "facts": ["24C-SCL", "24C-SDA"]}
+      ]
+    },
+    {
+      "source_id": "CHM-30-40-004",
+      "queries": [
+        {"query": "3.3V 24C16 EEPROM，要留外部烧写排针", "style": "natural_short", "answer_ids": ["CHM-30-40-004"], "tags": ["EEPROM", "24C16", "3.3V", "外部烧写"], "facts": ["注:外部烧写EEPROM程序;", "N.C. SIP2.5排针"]},
+        {"query": "16K的小存储想在板外写程序，时钟数据引到排针", "style": "colloquial", "answer_ids": ["CHM-30-40-004"], "tags": ["16K EEPROM", "外烧", "排针"], "facts": ["24C-Cl3.3V", "24C-Da3.3V"]}
+      ]
+    },
+    {
+      "source_id": "CHM-30-40-005",
+      "queries": [
+        {"query": "5V 24C512 EEPROM，要留外部烧写接口", "style": "natural_short", "answer_ids": ["CHM-30-40-005"], "tags": ["EEPROM", "24C512", "5V", "外部烧写"], "facts": ["注:外部烧写EEPROM程序;", "24C512A SOP8"]},
+        {"query": "64K存储器要在线用也要能从排针单独烧写", "style": "colloquial", "answer_ids": ["CHM-30-40-005"], "tags": ["64K EEPROM", "双接口", "排针"], "facts": ["24C-Clock", "24C-Data"]}
+      ]
+    },
+    {
+      "source_id": "CHM-30-40-006",
+      "queries": [
+        {"query": "5V 24C1024 EEPROM，保留外部烧写排针", "style": "natural_short", "answer_ids": ["CHM-30-40-006"], "tags": ["EEPROM", "24C1024", "5V", "外部烧写"], "facts": ["注:外部烧写EEPROM程序;", "24C1024A SOP8"]},
+        {"query": "128K的I2C存储想加一组时钟数据烧写口", "style": "colloquial", "answer_ids": ["CHM-30-40-006"], "tags": ["128K EEPROM", "外烧接口", "I2C"], "facts": ["24C-Clock", "24C-Data"]}
+      ]
+    },
+    {
+      "source_id": "CHM-30-40-010",
+      "queries": [
+        {"query": "HT1381三线实时时钟，带32.768K晶振和法拉电容", "style": "natural_short", "answer_ids": ["CHM-30-40-010"], "tags": ["RTC", "HT1381", "三线接口", "法拉电容"], "facts": ["三线实时时钟HT1381A/SOP8", "1.5F/5.5V法拉电容"]},
+        {"query": "掉电还能走时的时钟，想用1381加超级电容", "style": "colloquial", "answer_ids": ["CHM-30-40-010"], "tags": ["掉电走时", "HT1381", "超级电容"], "facts": ["32.768KHz/3215", "HT1381A/SOP8"]}
+      ]
+    },
+    {
+      "source_id": "CHM-30-40-020",
+      "queries": [
+        {"query": "BF7612的SOP16最小系统和烧写接口", "style": "natural_short", "answer_ids": ["CHM-30-40-020"], "tags": ["BF7612", "SOP16", "最小系统", "烧写"], "facts": ["BF7612CM16-SJLX SOP16", "Test模式"]},
+        {"query": "比亚迪7612只要十六脚版本，带串口和按键灯控制", "style": "colloquial", "answer_ids": ["CHM-30-40-020"], "tags": ["BYD MCU", "16脚", "UART", "面板控制"], "facts": ["7612-TX", "7612-RX", "K-Lock"]}
+      ]
+    },
+    {
+      "source_id": "CHM-30-40-021",
+      "queries": [
+        {"query": "BF7612 SOP20的显示按键板最小系统", "style": "natural_short", "answer_ids": ["CHM-30-40-021"], "tags": ["BF7612", "SOP20", "显示按键板"], "facts": ["BF7612CM20 SOP20", "K-On/Off"]},
+        {"query": "7612要二十脚封装，睡眠风速WiFi这些键都要接", "style": "colloquial", "answer_ids": ["CHM-30-40-021"], "tags": ["BF7612", "20脚", "多按键"], "facts": ["K-Sleep", "K-Speed", "K-WiFi"]}
+      ]
+    },
+    {
+      "source_id": "CHM-30-40-022",
+      "queries": [
+        {"query": "BF7612 SOP28的显示按键控制板参考", "style": "natural_short", "answer_ids": ["CHM-30-40-022"], "tags": ["BF7612", "SOP28", "显示按键板"], "facts": ["BF7612CM28 SOP28", "K-On/Off"]},
+        {"query": "比亚迪7612用二十八脚，按键和六路LED都要带", "style": "colloquial", "answer_ids": ["CHM-30-40-022"], "tags": ["BF7612", "28脚", "按键", "LED"], "facts": ["LED4", "LED5", "LED6"]}
+      ]
+    },
+    {
+      "source_id": "CHM-30-40-023",
+      "queries": [
+        {"query": "BF7612做5键触摸和12路低有效LED，不需要OTA", "style": "natural_short", "answer_ids": ["CHM-30-40-023"], "tags": ["BF7612", "5键触摸", "12路LED", "无OTA"], "facts": ["BA专用5个触摸12个LED独立低有效驱动,不支持OTA", "BF7612CM28 SOP28"]},
+        {"query": "BA触摸显示板要五颗键十二颗灯，灯是低电平点亮", "style": "colloquial", "answer_ids": ["CHM-30-40-023"], "tags": ["BA显示板", "触摸键", "低有效LED"], "facts": ["BA专用", "触摸显示板", "输出驱动最好是低有效;"]}
+      ]
+    },
+    {
+      "source_id": "CHM-30-40-030",
+      "queries": [
+        {"query": "BF7615 SOP28最小系统，使用四线仿真烧写", "style": "natural_short", "answer_ids": ["CHM-30-40-030"], "tags": ["BF7615", "SOP28", "四线仿真"], "facts": ["BF7615BM28-SJBX SOP28", "注:7615C版开始可四线仿真"]},
+        {"query": "7615二十八脚控制板，老的TMS和TDO可以不用", "style": "colloquial", "answer_ids": ["CHM-30-40-030"], "tags": ["BF7615", "28脚", "新烧写接口"], "facts": ["原TMS和TDO不用了", "TDI", "TCK"]}
+      ]
+    },
+    {
+      "source_id": "CHM-30-40-031",
+      "queries": [
+        {"query": "BF7615 LQFP44最小系统和仿真接口", "style": "natural_short", "answer_ids": ["CHM-30-40-031"], "tags": ["BF7615", "LQFP44", "最小系统"], "facts": ["BF7615CM44-LJTX LQFP44 -B", "测试模式"]},
+        {"query": "7615要四十四脚版本，还要接湿度脉冲和RTC数据", "style": "colloquial", "answer_ids": ["CHM-30-40-031"], "tags": ["BF7615", "44脚", "湿度", "RTC"], "facts": ["P-1381-SDA", "Humi-Pulse2"]}
+      ]
+    },
+    {
+      "source_id": "CHM-30-40-040",
+      "queries": [
+        {"query": "BF7613 SOP20的显示按键控制板", "style": "natural_short", "answer_ids": ["CHM-30-40-040"], "tags": ["BF7613", "SOP20", "显示按键板"], "facts": ["BF7613BM20-SJLX/SOP20", "K-On/Off"]},
+        {"query": "7613用二十脚封装，要接睡眠锁定和三颗LED", "style": "colloquial", "answer_ids": ["CHM-30-40-040"], "tags": ["BF7613", "20脚", "按键", "LED"], "facts": ["K-Sleep", "K-Lock", "LED3"]}
+      ]
+    },
+    {
+      "source_id": "CHM-30-40-041",
+      "queries": [
+        {"query": "BF7613 SOP28的显示按键控制板", "style": "natural_short", "answer_ids": ["CHM-30-40-041"], "tags": ["BF7613", "SOP28", "显示按键板"], "facts": ["BF7613BM28-SJLX/SOP28", "K-On/Off"]},
+        {"query": "7613二十八脚版本，按键和六路状态灯都要接", "style": "colloquial", "answer_ids": ["CHM-30-40-041"], "tags": ["BF7613", "28脚", "按键", "LED"], "facts": ["LED4", "LED5", "LED6"]}
+      ]
+    },
+    {
+      "source_id": "CHM-30-40-050",
+      "queries": [
+        {"query": "BF7807 LQFP64主控，接口要带WiFi语音和步进电机", "style": "natural_short", "answer_ids": ["CHM-30-40-050"], "tags": ["BF7807", "LQFP64", "WiFi", "语音", "步进电机"], "facts": ["BF7807AM64-LJTA LQFP64", "TXD4-WIFI", "RXD2-Voice"]},
+        {"query": "找个六十四脚比亚迪主控板，传感器显示和运动模块都得接", "style": "colloquial", "answer_ids": ["CHM-30-40-050"], "tags": ["BYD MCU", "64脚", "多外设"], "facts": ["RXD0-Sensor", "RXD1-Disp", "RXD3-MOVE"]}
+      ]
+    },
+    {
+      "source_id": "CHM-30-40-200",
+      "queries": [
+        {"query": "JYMS2832S1 SOP28映达单片机最小系统", "style": "natural_short", "answer_ids": ["CHM-30-40-200"], "tags": ["JYMS2832S1", "SOP28", "映达MCU"], "facts": ["JYMS2832S1/SOP28", "测试模式"]},
+        {"query": "净水类控制板想用映达特封，带水路和湿度接口", "style": "colloquial", "answer_ids": ["CHM-30-40-200"], "tags": ["映达特封", "水路控制", "湿度"], "facts": ["WATTER", "Humi-AD", "Ctl-24V"]}
+      ]
+    },
+    {
+      "source_id": "CHM-30-40-210",
+      "queries": [
+        {"query": "HD68677 TSSOP28主控，带32K晶振和水位检测", "style": "natural_short", "answer_ids": ["CHM-30-40-210"], "tags": ["HD68677", "TSSOP28", "32K晶振", "水位检测"], "facts": ["HD68677/TSSOP28(TL2620机种)", "32.768KHz/3215", "Water-Level"]},
+        {"query": "映达68677控制板，要接电池AD和RGB PWM", "style": "colloquial", "answer_ids": ["CHM-30-40-210"], "tags": ["HD68677", "电池检测", "RGB PWM"], "facts": ["AD-Bat", "PWM-R", "PWM-G", "PWM-B"]}
+      ]
+    },
+    {
+      "source_id": "CHM-30-40-300",
+      "queries": [
+        {"query": "TM52F1376 SOP16控制泵阀和两位扫描显示", "style": "natural_short", "answer_ids": ["CHM-30-40-300", "CHM-30-40-301"], "tags": ["TM52F1376", "SOP16", "泵阀控制", "扫描显示"], "facts": ["TM52F1376-SOP16(WF04机种)", "Pump1", "Valve-A"]},
+        {"query": "十速单片机做净水控制，带流量泵阀和两位段码", "style": "colloquial", "answer_ids": ["CHM-30-40-300", "CHM-30-40-301"], "tags": ["Tenx MCU", "流量", "泵阀", "段码"], "facts": ["Flow", "Scan-Seg2", "Scan-Com2"]}
+      ]
+    },
+    {
+      "source_id": "CHM-30-40-301",
+      "queries": [
+        {"query": "TM52F1376控制板，要留外拉烧写更新接口", "style": "natural_short", "answer_ids": ["CHM-30-40-301"], "tags": ["TM52F1376", "外拉烧写", "程序更新"], "facts": ["外拉烧写/更新程序", "SDA/Scan-Seg2"]},
+        {"query": "十速十六脚单片机想把SDA和SCL引出来升级程序", "style": "colloquial", "answer_ids": ["CHM-30-40-301"], "tags": ["Tenx MCU", "SDA/SCL", "外部升级"], "facts": ["SDA/Scan-Seg2", "SCL/Scan-Seg1"]}
+      ]
+    },
+    {
+      "source_id": "CHM-30-40-400",
+      "queries": [
+        {"query": "CMS32L051 LQFP48空气净化器主控板", "style": "natural_short", "answer_ids": ["CHM-30-40-400"], "tags": ["CMS32L051", "LQFP48", "空气净化器"], "facts": ["CMS32L051-LQ48", "在用机种:VENTA TL2839/40/41系列"]},
+        {"query": "中微48脚主控要接BLDC、AQI灯、湿度和触摸I2C", "style": "colloquial", "answer_ids": ["CHM-30-40-400"], "tags": ["中微MCU", "BLDC", "AQI", "湿度", "触摸"], "facts": ["BLDC1-PWM5V", "LED AQI", "K-IIC1"]}
+      ]
+    },
+    {
+      "source_id": "CHM-30-40-401",
+      "function_family": "BAT32G137单片机",
+      "queries": [
+        {"query": "BAT32G137 LQFP48空气净化器显示主控板", "style": "natural_short", "answer_ids": ["CHM-30-40-401"], "tags": ["BAT32G137", "LQFP48", "空气净化器"], "facts": ["BAT32G137LQ48", "在用机种:飞利浦TL2880系列、BA:TL8804系列"]},
+        {"query": "四十八脚主控要带PM2.5、TVOC、电机和七位LED扫描", "style": "colloquial", "answer_ids": ["CHM-30-40-401"], "tags": ["48脚MCU", "PM2.5", "TVOC", "电机", "LED扫描"], "facts": ["PM2.5-VCC", "TVOC-AD", "LED COM7"]}
+      ]
+    }
+  ],
+  "calibration_sources": [
+    "CHM-00-30-001",
+    "CHM-00-30-002",
+    "CHM-00-32-001",
+    "CHM-00-32-002",
+    "CHM-00-33-004",
+    "CHM-00-33-006",
+    "CHM-10-30-010",
+    "CHM-10-30-011",
+    "CHM-10-30-012",
+    "CHM-10-41-003",
+    "CHM-10-41-004",
+    "CHM-10-60-010",
+    "CHM-10-60-011",
+    "CHM-20-10-010",
+    "CHM-20-10-011",
+    "CHM-20-20-020",
+    "CHM-20-20-021",
+    "CHM-20-31-003",
+    "CHM-20-31-004",
+    "CHM-20-44-003",
+    "CHM-20-44-004",
+    "CHM-30-40-001",
+    "CHM-30-40-004",
+    "CHM-30-40-210"
+  ],
+  "no_answer": [
+    {"query": "48V输入转12V 3A的隔离电源方案", "style": "natural_short", "tags": ["48V", "12V", "隔离电源"], "note": "库内没有48V隔离电源"},
+    {"query": "USB-C PD输入协商后降压到5V", "style": "natural_short", "tags": ["USB-C PD", "5V电源"], "note": "库内没有USB-C PD"},
+    {"query": "220V转12V的反激开关电源原理图", "style": "natural_short", "tags": ["220V", "反激电源", "12V"], "note": "库内没有离线反激电源"},
+    {"query": "锂电池升降压稳定输出5V 2A", "style": "colloquial", "tags": ["锂电池", "升降压", "5V 2A"], "note": "库内没有升降压电源"},
+    {"query": "找个3.3V 2A同步整流降压电路", "style": "colloquial", "tags": ["3.3V", "2A", "同步降压"], "note": "库内没有对应规格"},
+    {"query": "双节锂电池充电和均衡保护方案", "style": "natural_short", "tags": ["锂电充电", "双节", "均衡保护"], "note": "库内没有电池充电管理"},
+    {"query": "12V输入输出正负15V的隔离模块", "style": "natural_short", "tags": ["12V", "±15V", "隔离电源"], "note": "库内没有双极性隔离电源"},
+    {"query": "PoE取电后输出5V的电源电路", "style": "natural_short", "tags": ["PoE", "5V电源"], "note": "库内没有PoE"},
+    {"query": "24V输入带热插拔和理想二极管保护", "style": "natural_short", "tags": ["24V", "热插拔", "理想二极管"], "note": "库内没有热插拔控制器"},
+    {"query": "三相380V电源缺相和相序检测", "style": "natural_short", "tags": ["三相380V", "缺相", "相序"], "note": "库内没有三相检测"},
+    {"query": "WS2812灯带的数据驱动和电源保护", "style": "natural_short", "tags": ["WS2812", "灯带"], "note": "库内没有可寻址灯带"},
+    {"query": "MAX7219驱动八位共阴数码管", "style": "natural_short", "tags": ["MAX7219", "八位数码管", "共阴"], "note": "库内没有MAX7219"},
+    {"query": "六位共阴数码管带键盘扫描", "style": "natural_short", "tags": ["六位数码管", "共阴", "按键扫描"], "note": "库内没有六位共阴方案"},
+    {"query": "16乘16 RGB点阵屏恒流驱动", "style": "natural_short", "tags": ["RGB点阵", "恒流驱动"], "note": "库内没有RGB点阵"},
+    {"query": "12路恒流LED驱动，每路要故障检测", "style": "natural_short", "tags": ["12路LED", "恒流", "故障检测"], "note": "库内没有带故障检测恒流驱动"},
+    {"query": "1.8V单片机控制5V RGB灯三路PWM", "style": "natural_short", "tags": ["1.8V MCU", "RGB", "PWM"], "note": "库内没有1.8V控制方案"},
+    {"query": "用PCA9685做16路LED调光", "style": "natural_short", "tags": ["PCA9685", "16路PWM"], "note": "库内没有PCA9685"},
+    {"query": "四位数码管要同时显示字母和中文", "style": "colloquial", "tags": ["数码管", "中文显示"], "note": "数码管资产不能满足中文显示"},
+    {"query": "3V有源蜂鸣器直接由纽扣电池驱动", "style": "natural_short", "tags": ["3V", "有源蜂鸣器", "纽扣电池"], "note": "库内没有3V有源蜂鸣器"},
+    {"query": "8欧一瓦扬声器的D类功放电路", "style": "natural_short", "tags": ["扬声器", "D类功放"], "note": "库内没有音频功放"},
+    {"query": "蜂鸣器要能播放语音提示", "style": "colloquial", "tags": ["语音播放", "蜂鸣器"], "note": "蜂鸣器资产不能播放语音"},
+    {"query": "超声波换能器40kHz发射接收驱动", "style": "natural_short", "tags": ["超声波", "40kHz", "收发"], "note": "库内没有超声波换能器"},
+    {"query": "隔离CAN FD接口，带浪涌和终端电阻", "style": "natural_short", "tags": ["CAN FD", "隔离", "浪涌"], "note": "库内没有CAN接口"},
+    {"query": "隔离RS485收发器，支持自动方向控制", "style": "natural_short", "tags": ["RS485", "隔离", "自动方向"], "note": "库内没有RS485"},
+    {"query": "USB转串口的Type-C接口电路", "style": "natural_short", "tags": ["USB转串口", "Type-C"], "note": "库内没有USB接口"},
+    {"query": "1.8V和3.3V之间四路双向电平转换", "style": "natural_short", "tags": ["1.8V", "3.3V", "四路双向"], "note": "库内没有1.8V电平转换"},
+    {"query": "百兆以太网PHY和网口磁性器件", "style": "natural_short", "tags": ["以太网PHY", "网络变压器"], "note": "库内没有以太网"},
+    {"query": "LIN总线收发器接12V汽车电源", "style": "natural_short", "tags": ["LIN总线", "12V汽车"], "note": "库内没有LIN总线"},
+    {"query": "K型热电偶测温到800度，带冷端补偿", "style": "natural_short", "tags": ["K型热电偶", "800℃", "冷端补偿"], "note": "库内只有NTC测温"},
+    {"query": "PT100三线制恒流测温电路", "style": "natural_short", "tags": ["PT100", "三线制", "恒流源"], "note": "库内没有铂电阻测温"},
+    {"query": "SCD30二氧化碳传感器的I2C接口", "style": "natural_short", "tags": ["SCD30", "CO2", "I2C"], "note": "库内没有CO2传感器"},
+    {"query": "激光PM2.5传感器的串口和风扇供电", "style": "natural_short", "tags": ["PM2.5", "UART", "风扇"], "note": "库内没有PM传感器接口模块"},
+    {"query": "BMP280气压传感器接3.3V I2C", "style": "natural_short", "tags": ["BMP280", "气压", "I2C"], "note": "库内没有气压传感器"},
+    {"query": "人体红外PIR传感器的抗干扰输入", "style": "natural_short", "tags": ["PIR", "人体红外", "抗干扰"], "note": "库内没有PIR"},
+    {"query": "霍尔转速传感器输入，要求施密特整形", "style": "natural_short", "tags": ["霍尔", "转速", "施密特"], "note": "库内没有独立霍尔输入模块"},
+    {"query": "ACS712电流传感器接3.3V ADC", "style": "natural_short", "tags": ["ACS712", "电流检测", "3.3V ADC"], "note": "库内没有ACS712"},
+    {"query": "土壤湿度探头的防腐交流激励电路", "style": "natural_short", "tags": ["土壤湿度", "交流激励", "防腐"], "note": "库内没有土壤湿度"},
+    {"query": "雨滴传感器带加热除露和模拟输出", "style": "natural_short", "tags": ["雨滴传感器", "加热", "模拟输出"], "note": "库内没有雨滴传感器"},
+    {"query": "SPI接口的16MB NOR Flash存储", "style": "natural_short", "tags": ["SPI Flash", "16MB"], "note": "库内只有I2C EEPROM"},
+    {"query": "I2C铁电存储FRAM，掉电不限写入次数", "style": "natural_short", "tags": ["FRAM", "I2C"], "note": "库内没有FRAM"},
+    {"query": "DS3231高精度RTC带后备电池", "style": "natural_short", "tags": ["DS3231", "RTC", "后备电池"], "note": "库内只有HT1381 RTC"},
+    {"query": "STM32F103最小系统和SWD接口", "style": "natural_short", "tags": ["STM32F103", "最小系统", "SWD"], "note": "库内没有STM32F103"},
+    {"query": "ESP32-S3模组的USB和天线设计", "style": "natural_short", "tags": ["ESP32-S3", "USB", "天线"], "note": "库内没有ESP32主控板"},
+    {"query": "瑞萨RA6M5主控最小系统", "style": "natural_short", "tags": ["RA6M5", "最小系统"], "note": "库内没有RA系列MCU"},
+    {"query": "八键电容触摸芯片，支持防水和手套模式", "style": "natural_short", "tags": ["八键触摸", "防水", "手套模式"], "note": "库内没有八键触摸芯片"},
+    {"query": "旋转编码器带按压开关的输入滤波", "style": "natural_short", "tags": ["旋转编码器", "按压开关"], "note": "库内没有编码器"},
+    {"query": "4乘4矩阵键盘扫描接口", "style": "natural_short", "tags": ["4x4键盘", "矩阵扫描"], "note": "库内没有矩阵键盘"},
+    {"query": "三相交流每相都要隔离过零检测", "style": "natural_short", "tags": ["三相交流", "隔离过零"], "note": "库内只有单相过零"},
+    {"query": "电流互感器隔离检测交流过零", "style": "natural_short", "tags": ["电流互感器", "隔离", "过零"], "note": "库内没有电流互感器方案"},
+    {"query": "24V窗口比较器，上下限都能调", "style": "natural_short", "tags": ["24V", "窗口比较器", "可调阈值"], "note": "库内只有单阈值比较器"},
+    {"query": "毫伏级热电偶信号放大一百倍", "style": "natural_short", "tags": ["热电偶", "毫伏信号", "100倍放大"], "note": "库内运放仅BLDC采样2倍"},
+    {"query": "找一张咖啡机整机外观渲染图", "style": "colloquial", "tags": ["咖啡机", "外观图"], "note": "原理图资产库无产品渲染图"},
+    {"query": "公司LOGO的透明底PNG文件", "style": "natural_short", "tags": ["LOGO", "PNG"], "note": "原理图资产库无品牌素材"},
+    {"query": "办公室平面布局和工位示意图", "style": "natural_short", "tags": ["办公室", "平面图"], "note": "原理图资产库无建筑图"},
+    {"query": "产品包装盒刀模和印刷文件", "style": "natural_short", "tags": ["包装盒", "刀模"], "note": "原理图资产库无包装资产"},
+    {"query": "净化器滤芯的高清白底照片", "style": "natural_short", "tags": ["滤芯", "产品照片"], "note": "原理图资产库无实物照片"},
+    {"query": "电商详情页的场景宣传图片", "style": "natural_short", "tags": ["电商详情", "宣传图"], "note": "原理图资产库无营销图片"},
+    {"query": "生产线设备的操作视频封面", "style": "natural_short", "tags": ["生产线", "视频封面"], "note": "原理图资产库无视频素材"},
+    {"query": "员工工牌模板和头像占位图", "style": "natural_short", "tags": ["工牌", "头像模板"], "note": "原理图资产库无人事设计素材"},
+    {"query": "会议室预约系统的界面截图", "style": "natural_short", "tags": ["会议室", "界面截图"], "note": "原理图资产库无软件截图"},
+    {"query": "设备铭牌标签的矢量设计稿", "style": "natural_short", "tags": ["设备铭牌", "矢量图"], "note": "原理图资产库无铭牌设计"}
+  ]
+}

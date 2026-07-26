@@ -37,6 +37,13 @@ def _env_int(key: str, default: int) -> int:
         return default
 
 
+def _env_float(key: str, default: float) -> float:
+    try:
+        return float(os.getenv(key, str(default)))
+    except (TypeError, ValueError):
+        return default
+
+
 def _env_bool(key: str, default: bool) -> bool:
     value = os.getenv(key)
     if value is None:
@@ -59,6 +66,17 @@ class Settings:
     embedding_model_path: str = _env("BGE_MODEL_PATH", "/data/music/models/Qwen3-Embedding-4B")
     embedding_device: str = _env("EMBEDDING_DEVICE", "")
     allow_hash_embedding: bool = _env_bool("IMAGE_RAG_ALLOW_HASH_EMBEDDING", False)
+    embedding_query_prompt_enabled: bool = _env_bool(
+        "IMAGE_RAG_QUERY_PROMPT_ENABLED", True
+    )
+    embedding_query_prompt: str = _env(
+        "IMAGE_RAG_QUERY_PROMPT",
+        (
+            "Given a short, possibly colloquial Chinese schematic requirement, "
+            "retrieve the circuit module whose function and explicit electrical "
+            "constraints best satisfy it."
+        ),
+    )
     openai_embedding_api_key: str = _env(
         "OPENAI_EMBEDDING_API_KEY", _env("DASHSCOPE_API_KEY", "")
     )
@@ -78,6 +96,36 @@ class Settings:
     )
     manifest_root: Path = Path(
         _env("IMAGE_RAG_MANIFEST_ROOT", str(PROJECT_ROOT / "data" / "manifests"))
+    )
+    retrieval_profile_path: Path = Path(
+        _env(
+            "IMAGE_RAG_RETRIEVAL_PROFILE_PATH",
+            str(PROJECT_ROOT / "data" / "retrieval" / "asset_retrieval_profiles.jsonl"),
+        )
+    )
+    retrieval_mode: str = _env("IMAGE_RAG_RETRIEVAL_MODE", "hybrid")
+    retrieval_candidate_k: int = _env_int("IMAGE_RAG_RETRIEVAL_CANDIDATE_K", 30)
+    short_query_dense_weight: float = _env_float(
+        "IMAGE_RAG_SHORT_QUERY_DENSE_WEIGHT", 0.80
+    )
+    long_query_dense_weight: float = _env_float(
+        "IMAGE_RAG_LONG_QUERY_DENSE_WEIGHT", 0.20
+    )
+    rich_query_start_tokens: int = _env_int(
+        "IMAGE_RAG_RICH_QUERY_START_TOKENS", 24
+    )
+    rich_query_full_tokens: int = _env_int(
+        "IMAGE_RAG_RICH_QUERY_FULL_TOKENS", 48
+    )
+    rrf_k: int = _env_int("IMAGE_RAG_RRF_K", 5)
+    constraint_match_boost: float = _env_float(
+        "IMAGE_RAG_CONSTRAINT_MATCH_BOOST", 0.0
+    )
+    constraint_conflict_penalty: float = _env_float(
+        "IMAGE_RAG_CONSTRAINT_CONFLICT_PENALTY", 0.0
+    )
+    hybrid_score_threshold: float = _env_float(
+        "IMAGE_RAG_HYBRID_SCORE_THRESHOLD", 0.0
     )
 
     public_base_url: str = _env("PUBLIC_BASE_URL", "http://localhost:8020")

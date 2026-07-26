@@ -5,6 +5,7 @@ from pathlib import Path
 
 from app.ingest import build_asset
 from app.parsers import parse_asset_directory
+from app.retrieval import load_profile_map
 
 
 class SchematicParserTest(unittest.TestCase):
@@ -20,10 +21,20 @@ class SchematicParserTest(unittest.TestCase):
         self.assertIn("未提取脚级连接", derived["connectivity_summary"])
         self.assertEqual(derived["topology_status"], "partial")
         self.assertIn("器件调用", derived["script_summary"])
+        self.assertIn("模块编号：CHM-00-30-001", parsed.embedding_text)
         self.assertIn("关键网络", parsed.embedding_text)
         self.assertIn("拓扑：partial", parsed.embedding_text)
         self.assertIn("拓扑：partial；元件 10 个", parsed.retrieval_context)
         self.assertNotIn("脚本语言", parsed.retrieval_context)
+
+    def test_dense_embedding_text_is_independent_from_retrieval_profile(self) -> None:
+        parsed = parse_asset_directory(
+            Path("data/incoming/schematic/CHM-00-30-001")
+        )
+        profile = load_profile_map()[("schematic", "CHM-00-30-001", 1)]
+
+        self.assertNotEqual(parsed.embedding_text, profile.semantic_text)
+        self.assertNotIn("retrieval_profile", parsed.metadata_json)
 
     def test_archived_retrieval_context_contains_download_url(self) -> None:
         asset = build_asset(

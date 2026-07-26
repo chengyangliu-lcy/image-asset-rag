@@ -11,5 +11,10 @@ data/*
 !data/evaluation/
 data/evaluation/*
 !data/evaluation/retrieval_queries.jsonl
+!data/evaluation/manual_fuzzy_annotations.json
+!data/evaluation/retrieval_queries_fuzzy.jsonl
+!data/retrieval/
+data/retrieval/*
+!data/retrieval/asset_retrieval_profiles.jsonl
 
 logs/

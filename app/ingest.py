@@ -145,7 +145,7 @@ def ingest_directory(
                 manifest.append_success(asset, status="reconciled_existing_milvus")
                 stats["skipped"] += 1
                 continue
-            embedding = embedder.encode_one(asset.embedding_text)
+            embedding = embedder.encode_document(asset.embedding_text)
             if embedding is None:
                 raise ValueError("Embedding failed or returned empty vector")
             if not dry_run:

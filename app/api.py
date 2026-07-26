@@ -16,6 +16,7 @@ from app.config import settings
 from app.embedder import Embedder
 from app.ingest import ingest_directory
 from app.milvus_store import MilvusStore
+from app.retrieval import HybridRetriever
 
 
 class SearchRequest(BaseModel):
@@ -24,6 +25,8 @@ class SearchRequest(BaseModel):
     asset_type: Optional[str] = None
     latest_only: bool = True
     score_threshold: Optional[float] = None
+    retrieval_mode: Optional[str] = None
+    debug: bool = False
 
 
 class IngestPathRequest(BaseModel):
@@ -45,6 +48,7 @@ app.mount(settings.asset_url_prefix, StaticFiles(directory=str(settings.asset_ro
 
 _embedder: Embedder | None = None
 _store: MilvusStore | None = None
+_retriever: HybridRetriever | None = None
 
 
 def embedder() -> Embedder:
@@ -60,6 +64,13 @@ def store() -> MilvusStore:
         _store = MilvusStore()
         _store.create_collection()
     return _store
+
+
+def retriever() -> HybridRetriever:
+    global _retriever
+    if _retriever is None:
+        _retriever = HybridRetriever(embedder(), store())
+    return _retriever
 
 
 def public_base_url_from_request(request: Request) -> str:
@@ -146,23 +157,65 @@ def stats() -> dict:
 
 @app.post("/search")
 def search(request: SearchRequest, http_request: Request) -> dict:
-    vector = embedder().encode_one(request.query)
-    if vector is None:
-        raise HTTPException(status_code=400, detail="Query embedding failed")
-    results = store().search(
-        query_embedding=vector,
-        top_k=request.top_k,
-        asset_type=request.asset_type,
-        latest_only=request.latest_only,
-        score_threshold=request.score_threshold,
-    )
+    mode = (request.retrieval_mode or settings.retrieval_mode).strip().lower()
+    diagnostics = None
+    query_confidence = 0.0
+    if mode == "hybrid":
+        try:
+            results, diagnostics = retriever().search(
+                request.query,
+                top_k=request.top_k,
+                asset_type=request.asset_type,
+                latest_only=request.latest_only,
+                score_threshold=request.score_threshold,
+                debug=request.debug,
+            )
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        query_confidence = float((diagnostics or {}).get("query_confidence") or 0.0)
+    elif mode == "dense":
+        vector = embedder().encode_query(request.query)
+        if vector is None:
+            raise HTTPException(status_code=400, detail="Query embedding failed")
+        results = store().search(
+            query_embedding=vector,
+            top_k=request.top_k,
+            asset_type=request.asset_type,
+            latest_only=request.latest_only,
+            score_threshold=None,
+        )
+        query_confidence = (
+            float(results[0].get("score") or 0.0) if results else 0.0
+        )
+        if (
+            request.score_threshold is not None
+            and query_confidence < request.score_threshold
+        ):
+            results = []
+        if request.debug:
+            diagnostics = {
+                "mode": "dense",
+                "candidate_k": request.top_k,
+                "query_confidence": query_confidence,
+            }
+    else:
+        raise HTTPException(
+            status_code=400,
+            detail="retrieval_mode must be 'dense' or 'hybrid'",
+        )
     public_base_url = public_base_url_from_request(http_request)
     rewrite_result_image_urls(results, public_base_url)
     rewrite_result_sch_urls(results, public_base_url)
     for item in results:
         item.pop("metadata_path", None)
         item.pop("source_filename", None)
-    return {"results": results}
+    response = {
+        "results": results,
+        "query_confidence": query_confidence,
+    }
+    if request.debug:
+        response["diagnostics"] = diagnostics
+    return response
 
 
 @app.post("/ingest/path")
